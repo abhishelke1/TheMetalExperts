@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { PAGES_COPY } from '../data/pages';
 import { PROJECT_ITEMS } from '../data/projects';
 import { SERVICES } from '../data/services';
@@ -11,7 +11,6 @@ import { trackEvent } from '../utils/analytics';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { MediaSlot } from '../components/MediaSlot';
 import { PrimaryQuoteButton } from '../components/ActionButtons';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 
 export function ProjectsPage() {
@@ -63,8 +62,6 @@ export function ProjectsPage() {
         </div>
       </section>
 
-      <SectionDivider from="dark" to="light" />
-
       {/* Category Filter Strip + Gallery Grid */}
       <section className="bg-drafting-grid py-12 lg:py-18">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -95,46 +92,25 @@ export function ProjectsPage() {
           </div>
 
           {/* Responsive Large-Format Gallery */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-7">
-            {filteredProjects.map((project, idx) => {
-              const p = project[lang] || project.en;
-              // Vary card proportions cleanly when viewing all items
-              const colClass =
-                selectedCategory !== 'all'
-                  ? 'md:col-span-8 md:col-start-3'
-                  : idx % 3 === 0
-                  ? 'md:col-span-7'
-                  : idx % 3 === 1
-                  ? 'md:col-span-5'
-                  : 'md:col-span-6';
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            {filteredProjects.map((project) => {
+              const p = project[lang];
               return (
                 <article
                   key={project.slug}
-                  className={`${colClass} group bg-warm-50 border border-graphite-900 flex flex-col`}
+                  className="group bg-warm-50 border border-warm-rule flex flex-col"
                 >
                   <Link to={buildPath(lang, `projects/${project.slug}`)} className="block">
                     <MediaSlot
                       slotId={project.mediaId}
-                      alt={`${p.title} — ${ui.brand.name}`}
+                      alt={p.title}
                       theme="light"
                       aspectClass="aspect-[16/10]"
-                      showSizeNote
                     />
                   </Link>
 
                   <div className="p-6 flex-1 flex flex-col justify-between gap-5">
                     <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-bold uppercase tracking-wider text-spark-text">
-                          {project.slotCode} · {p.categoryLabel}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-steel-600">
-                          <MapPin className="w-3.5 h-3.5 text-spark-text shrink-0" aria-hidden="true" />
-                          <span>{p.location}</span>
-                        </span>
-                      </div>
-
                       <h2 className="display-heading font-display text-2xl sm:text-3xl font-bold text-graphite-900">
                         <Link
                           to={buildPath(lang, `projects/${project.slug}`)}
@@ -159,9 +135,7 @@ export function ProjectsPage() {
                         href={buildWhatsAppUrl(p.whatsappMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() =>
-                          trackEvent('project_inquiry_click', { project: project.slug })
-                        }
+                        onClick={() => trackEvent('project_inquiry_click', { project: project.slug })}
                         className="inline-flex items-center gap-1.5 bg-[#1D6B44] hover:bg-[#175837] text-white text-xs font-semibold px-3.5 py-2 transition-colors"
                       >
                         <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />

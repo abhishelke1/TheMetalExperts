@@ -1,8 +1,6 @@
-import React from 'react';
 import { buildPath } from '../data/routes';
 import { useI18n } from '../i18n/I18nContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 
 export function PrivacyPolicyPage() {
@@ -33,8 +31,6 @@ export function PrivacyPolicyPage() {
           </h1>
         </div>
       </section>
-
-      <SectionDivider from="dark" to="light" />
 
       <section className="bg-warm-100 py-12 lg:py-16">
         <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 bg-warm-50 border border-warm-rule p-6 sm:p-10 space-y-6">

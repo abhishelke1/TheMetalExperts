@@ -1,6 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { ServiceGrid } from '../components/ServiceGrid';
+import { Check } from 'lucide-react';
 import { PAGES_COPY } from '../data/pages';
 import { SERVICES } from '../data/services';
 import { buildPath } from '../data/routes';
@@ -12,7 +11,6 @@ import {
   PrimaryQuoteButton,
   WhatsAppActionLink,
 } from '../components/ActionButtons';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 
 export function IndustrialPage() {
@@ -75,8 +73,6 @@ export function IndustrialPage() {
         </div>
       </section>
 
-      <SectionDivider from="dark" to="light" />
-
       <section className="bg-drafting-grid py-14 lg:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="bg-graphite-900 text-warm-100 border border-graphite-700 p-6 sm:p-8">
@@ -96,52 +92,7 @@ export function IndustrialPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {industrialServices.map((srv) => {
-              const s = srv[lang] || srv.en;
-              return (
-                <article
-                  key={srv.slug}
-                  className="bg-warm-50 border border-warm-rule hover:border-graphite-900 transition-colors flex flex-col justify-between"
-                >
-                  <div>
-                    <MediaSlot
-                      slotId={srv.mediaId}
-                      alt={s.title}
-                      theme="light"
-                      aspectClass="aspect-[4/3]"
-                      className="border-0 border-b border-warm-rule"
-                    />
-                    <div className="p-5 space-y-2">
-                      <span className="font-mono text-[11px] uppercase text-spark-text font-semibold">
-                        {srv.index} · {s.category}
-                      </span>
-                      <h3 className="display-heading font-display text-2xl font-bold text-graphite-900">
-                        {s.title}
-                      </h3>
-                      <p className="text-sm text-steel-600 leading-relaxed">{s.summary}</p>
-                    </div>
-                  </div>
-                  <div className="px-5 py-4 border-t border-warm-rule flex items-center justify-between gap-2">
-                    <Link
-                      to={buildPath(lang, `services/${srv.slug}`)}
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-graphite-900 hover:text-spark-text"
-                    >
-                      <span>{ui.ctas.viewDetails}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    <WhatsAppActionLink
-                      message={s.whatsappMessage}
-                      label={ui.whatsapp.floatingLabel}
-                      trackingContext={`industrial_${srv.slug}`}
-                      variant="outline-light"
-                      className="!px-3 !py-1.5 !text-xs"
-                    />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <ServiceGrid items={industrialServices} />
         </div>
       </section>
     </>

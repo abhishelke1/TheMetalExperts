@@ -1,4 +1,3 @@
-import React from 'react';
 import { useParams } from 'react-router-dom';
 import { Check, MapPin, UserCheck } from 'lucide-react';
 import { getCampaignBySlug } from '../data/campaigns';
@@ -7,14 +6,13 @@ import { useI18n } from '../i18n/I18nContext';
 import { MediaSlot } from '../components/MediaSlot';
 import { PhoneActionLink, WhatsAppActionLink } from '../components/ActionButtons';
 import { QuoteForm } from '../components/QuoteForm';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 import { NotFoundPage } from './NotFoundPage';
 
 /**
  * Search & Google Ads Campaign Landing Page:
  * Focused layout without distracting navigation menus, matching user search intent,
- * showcasing real/placeholder project plates, click-to-call, WhatsApp CTA, and quote form.
+ * showcasing service illustrations, click-to-call, WhatsApp CTA, and quote form.
  */
 export function CampaignLandingPage() {
   const { slug } = useParams();
@@ -93,13 +91,10 @@ export function CampaignLandingPage() {
               theme="dark"
               aspectClass="aspect-[4/3]"
               priority
-              showSizeNote
             />
           </div>
         </div>
       </section>
-
-      <SectionDivider from="dark" to="light" />
 
       <section className="bg-drafting-grid py-12 lg:py-16">
         <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8">

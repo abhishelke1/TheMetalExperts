@@ -346,8 +346,8 @@ export const SERVICES = [
     segment: 'residential',
     campaignSlug: 'steel-fabrication',
     en: {
-      title: 'Grill Windows',
-      shortTitle: 'Grill Windows',
+      title: 'Window Grills',
+      shortTitle: 'Window Grills',
       category: 'Window Safety & Architectural Grills',
       summary:
         'Box grills, invisible-look thin-bar grills, traditional bright-bar security grills, and balcony safety screens.',
@@ -431,8 +431,8 @@ export const SERVICES = [
     segment: 'both',
     campaignSlug: 'metal-railing-fabrication',
     en: {
-      title: 'All Types of Railing Works',
-      shortTitle: 'Railing Works',
+      title: 'Staircase & Balcony Railings',
+      shortTitle: 'Steel Railings',
       category: 'MS & Stainless Steel Railings',
       summary:
         'Staircase railings, terrace parapets, balcony railings, and industrial safety handrails in MS and SS.',
@@ -516,7 +516,7 @@ export const SERVICES = [
     segment: 'residential',
     campaignSlug: 'aluminium-sliding-windows',
     en: {
-      title: 'Sliding Windows',
+      title: 'Aluminium Sliding Windows',
       shortTitle: 'Sliding Windows',
       category: 'Aluminium Fabrication',
       summary:
@@ -599,7 +599,6 @@ export const SERVICES = [
     index: '08',
     mediaId: 'solar-panel-installation',
     segment: 'both',
-    campaignSlug: 'steel-fabrication',
     en: {
       title: 'Solar Panel Installation',
       shortTitle: 'Solar Panel Installation',

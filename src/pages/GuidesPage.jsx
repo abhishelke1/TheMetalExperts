@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock } from 'lucide-react';
 import { PAGES_COPY } from '../data/pages';
@@ -6,7 +5,6 @@ import { FABRICATION_GUIDES } from '../data/guides';
 import { buildPath } from '../data/routes';
 import { useI18n } from '../i18n/I18nContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 
 export function GuidesPage() {
@@ -42,8 +40,6 @@ export function GuidesPage() {
           </p>
         </div>
       </section>
-
-      <SectionDivider from="dark" to="light" />
 
       <section className="bg-drafting-grid py-14 lg:py-20">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-graphite-900 border border-graphite-900 bg-warm-50">

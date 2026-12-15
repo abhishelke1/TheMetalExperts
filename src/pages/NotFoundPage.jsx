@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { buildPath } from '../data/routes';
 import { useI18n } from '../i18n/I18nContext';

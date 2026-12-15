@@ -1,23 +1,13 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowUpRight, Instagram } from 'lucide-react';
 import { SOCIAL } from '../config/site';
-import { PROJECT_ITEMS } from '../data/projects';
-import { buildPath } from '../data/routes';
 import { useI18n } from '../i18n/I18nContext';
-import { MediaSlot } from './MediaSlot';
 
 /**
  * Compliant Instagram showcase:
  * - Renders official Instagram embeds ONLY when post URLs are explicitly configured in SOCIAL.curatedInstagramPosts.
- * - Otherwise displays a profile CTA (when handle is set) or an honest pending configuration card,
- *   alongside shareable project highlights linking to Open Graph-enabled project pages.
  */
 export function InstagramSection({ sectionCopy }) {
-  const { lang, ui } = useI18n();
-  const hasCuratedEmbeds = SOCIAL.curatedInstagramPosts.length > 0;
-  const featuredHighlights = PROJECT_ITEMS.slice(0, 3);
-
+  const { ui } = useI18n();
   const extractInstagramEmbedUrl = (postUrl) => {
     const match = postUrl.match(/instagram\.com\/(?:p|reel)\/([^/?#]+)/i);
     if (!match) return null;
@@ -59,64 +49,23 @@ export function InstagramSection({ sectionCopy }) {
           </div>
         </div>
 
-        {hasCuratedEmbeds ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SOCIAL.curatedInstagramPosts.map((item) => {
-              const embedUrl = extractInstagramEmbedUrl(item.postUrl);
-              if (!embedUrl) return null;
-              return (
-                <div key={item.id} className="bg-warm-50 border border-warm-rule overflow-hidden">
-                  <iframe
-                    src={embedUrl}
-                    title={`Instagram post ${item.id}`}
-                    className="w-full h-[460px] border-0"
-                    loading="lazy"
-                    allowTransparency="true"
-                  />
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {featuredHighlights.map((project) => {
-                const p = project[lang] || project.en;
-                return (
-                  <Link
-                    key={project.slug}
-                    to={buildPath(lang, `projects/${project.slug}`)}
-                    className="group bg-warm-50 border border-warm-rule hover:border-graphite-900 transition-colors flex flex-col"
-                  >
-                    <MediaSlot
-                      slotId={project.mediaId}
-                      alt={p.title}
-                      theme="light"
-                      aspectClass="aspect-[4/3]"
-                    />
-                    <div className="p-4 flex items-center justify-between gap-3">
-                      <div>
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-spark-text block">
-                          {p.categoryLabel}
-                        </span>
-                        <h3 className="font-display text-lg font-bold text-graphite-900 group-hover:text-spark-text transition-colors">
-                          {p.title}
-                        </h3>
-                      </div>
-                      <ArrowUpRight className="w-4 h-4 text-steel-500 group-hover:text-graphite-900 shrink-0" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-
-            {!SOCIAL.isInstagramConfigured && (
-              <p className="text-xs font-mono text-steel-600 border-l-2 border-spark-500 pl-3 py-1">
-                {sectionCopy.pendingNote}
-              </p>
-            )}
-          </div>
-        )}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {SOCIAL.curatedInstagramPosts.map((item) => {
+            const embedUrl = extractInstagramEmbedUrl(item.postUrl);
+            if (!embedUrl) return null;
+            return (
+              <div key={item.id} className="bg-warm-50 border border-warm-rule overflow-hidden">
+                <iframe
+                  src={embedUrl}
+                  title={`Instagram post ${item.id}`}
+                  className="w-full h-[460px] border-0"
+                  loading="lazy"
+                  allowTransparency="true"
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { Suspense, lazy } from 'react';
+import { Navigate, Outlet, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { SUPPORTED_LANGUAGES } from './config/site';
 import { getSavedLanguage, I18nProvider } from './i18n/I18nContext';
 import { Layout } from './components/Layout';
@@ -81,40 +80,36 @@ function RootRedirect() {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<RootRedirect />} />
+    <Routes>
+      <Route path="/" element={<RootRedirect />} />
 
-          {/* Distraction-free Campaign Landing Pages */}
-          <Route path="/:lang/nashik" element={<LanguageShell minimal />}>
-            <Route path=":slug" element={<CampaignLandingPage />} />
-          </Route>
+      {/* Distraction-free Campaign Landing Pages */}
+      <Route path="/:lang/nashik" element={<LanguageShell minimal />}>
+        <Route path=":slug" element={<CampaignLandingPage />} />
+      </Route>
 
-          {/* Standard Multilingual Website Routes */}
-          <Route path="/:lang" element={<LanguageShell />}>
-            <Route index element={<HomePage />} />
-            <Route path="about" element={<AboutPage />} />
-            <Route path="services" element={<ServicesPage />} />
-            <Route path="services/:slug" element={<ServiceDetailPage />} />
-            <Route path="projects" element={<ProjectsPage />} />
-            <Route path="projects/:slug" element={<ProjectDetailPage />} />
-            <Route path="residential-fabrication" element={<ResidentialPage />} />
-            <Route path="commercial-industrial-fabrication" element={<IndustrialPage />} />
-            <Route path="partnerships" element={<PartnershipsPage />} />
-            <Route path="contact" element={<ContactPage />} />
-            <Route path="request-quote" element={<RequestQuotePage />} />
-            <Route path="guides" element={<GuidesPage />} />
-            <Route path="guides/:slug" element={<GuideDetailPage />} />
-            <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
+      {/* Standard Multilingual Website Routes */}
+      <Route path="/:lang" element={<LanguageShell />}>
+        <Route index element={<HomePage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="services" element={<ServicesPage />} />
+        <Route path="services/:slug" element={<ServiceDetailPage />} />
+        <Route path="projects" element={<ProjectsPage />} />
+        <Route path="projects/:slug" element={<ProjectDetailPage />} />
+        <Route path="residential-fabrication" element={<ResidentialPage />} />
+        <Route path="commercial-industrial-fabrication" element={<IndustrialPage />} />
+        <Route path="partnerships" element={<PartnershipsPage />} />
+        <Route path="contact" element={<ContactPage />} />
+        <Route path="request-quote" element={<RequestQuotePage />} />
+        <Route path="guides" element={<GuidesPage />} />
+        <Route path="guides/:slug" element={<GuideDetailPage />} />
+        <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
 
-          {/* Unprefixed fallback redirects to saved language */}
-          <Route path="*" element={<LanguageShell />} />
-        </Routes>
-      </BrowserRouter>
-    </MotionConfig>
+      {/* Unprefixed fallback redirects to saved language */}
+      <Route path="*" element={<LanguageShell />} />
+    </Routes>
   );
 }
 

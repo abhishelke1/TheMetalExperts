@@ -1,7 +1,7 @@
 export const CAMPAIGN_LANDINGS = [
   {
     slug: 'steel-fabrication',
-    serviceSlug: 'custom-gates',
+    serviceSlug: '',
     mediaId: 'hero-workshop',
     en: {
       keywordLabel: 'STEEL FABRICATION IN NASHIK',
@@ -174,7 +174,7 @@ export const CAMPAIGN_LANDINGS = [
       ],
       whatsappMessage:
         'Hello THE METAL EXPERTS, I want to inquire about Industrial Shed Fabrication in Nashik.',
-      seoTitle: 'Industrial Shed Fabrication in Nashik | THE METAL EXPERTS',
+      seoTitle: 'Factory & Warehouse Shed Quotes in Nashik | THE METAL EXPERTS',
       seoDescription:
         'Factory and warehouse industrial shed fabrication, trusses & steel erection in Nashik by THE METAL EXPERTS. Contact +91 9579492852.',
     },
@@ -190,7 +190,7 @@ export const CAMPAIGN_LANDINGS = [
       ],
       whatsappMessage:
         'नमस्कार THE METAL EXPERTS, मला नाशिकमध्ये इंडस्ट्रियल शेड फॅब्रिकेशनसाठी कोटेशन हवे आहे.',
-      seoTitle: 'नाशिकमध्ये इंडस्ट्रियल शेड फॅब्रिकेशन | THE METAL EXPERTS',
+      seoTitle: 'नाशिकमध्ये कारखाना व गोदाम शेडचे कोटेशन | THE METAL EXPERTS',
       seoDescription:
         'नाशिकमध्ये कारखाने व गोदामांसाठी मजबूत इंडस्ट्रियल शेड आणि ट्रस फॅब्रिकेशन. संपर्क: +91 9579492852.',
     },
@@ -206,7 +206,7 @@ export const CAMPAIGN_LANDINGS = [
       ],
       whatsappMessage:
         'नमस्ते THE METAL EXPERTS, मुझे नाशिक में इंडस्ट्रियल शेड फैब्रिकेशन के लिए कोटेशन चाहिए।',
-      seoTitle: 'नाशिक में इंडस्ट्रियल शेड फैब्रिकेशन | THE METAL EXPERTS',
+      seoTitle: 'नाशिक में फैक्ट्री और गोदाम शेड का कोटेशन | THE METAL EXPERTS',
       seoDescription:
         'नाशिक में फैक्ट्री और गोदाम के लिए मजबूत इंडस्ट्रियल शेड और स्टील ट्रस निर्माण। संपर्क करें +91 9579492852.',
     },
@@ -259,7 +259,7 @@ export const CAMPAIGN_LANDINGS = [
       ],
       whatsappMessage:
         'नमस्ते THE METAL EXPERTS, मुझे नाशिक में अपने घर के लिए सेफ्टी डोर बनवाना है।',
-      seoTitle: 'नाशिक में एम.एस. सेफ्टी डोअर्स | THE METAL EXPERTS',
+      seoTitle: 'नाशिक में एम.एस. सेफ्टी डोर का कोटेशन | THE METAL EXPERTS',
       seoDescription:
         'नाशिक में अपार्टमेंट और घरों के लिए कस्टम एम.एस. सेफ्टी डोर। कॉल या व्हाट्सएप करें +91 9579492852.',
     },
@@ -296,7 +296,7 @@ export const CAMPAIGN_LANDINGS = [
       ],
       whatsappMessage:
         'नमस्कार THE METAL EXPERTS, मला नाशिकमध्ये अ‍ॅल्युमिनियम स्लायडिंग खिडक्यांचे कोटेशन हवे आहे.',
-      seoTitle: 'नाशिकमध्ये अ‍ॅल्युमिनियम स्लायडिंग खिडक्या | THE METAL EXPERTS',
+      seoTitle: 'नाशिकमध्ये स्लायडिंग खिडक्यांचे कोटेशन | THE METAL EXPERTS',
       seoDescription:
         'नाशिक येथे मच्छर जाळीसह २-ट्रॅक व ३-ट्रॅक अ‍ॅल्युमिनियम स्लायडिंग खिडक्या. संपर्क: +91 9579492852.',
     },
@@ -312,7 +312,7 @@ export const CAMPAIGN_LANDINGS = [
       ],
       whatsappMessage:
         'नमस्ते THE METAL EXPERTS, मुझे नाशिक में एल्युमिनियम स्लाइडिंग विंडो का कोटेशन चाहिए।',
-      seoTitle: 'नाशिक में एल्युमिनियम स्लाइडिंग विंडोज | THE METAL EXPERTS',
+      seoTitle: 'नाशिक में स्लाइडिंग खिड़कियों का कोटेशन | THE METAL EXPERTS',
       seoDescription:
         'नाशिक में मच्छर जाली के साथ 2-ट्रैक और 3-ट्रैक एल्युमिनियम स्लाइडिंग खिड़कियाँ। संपर्क करें +91 9579492852.',
     },

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { getGuideBySlug } from '../data/guides';
@@ -7,7 +6,6 @@ import { buildPath } from '../data/routes';
 import { useI18n } from '../i18n/I18nContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PrimaryQuoteButton, WhatsAppActionLink } from '../components/ActionButtons';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -50,8 +48,6 @@ export function GuideDetailPage() {
           <p className="text-base sm:text-lg text-steel-300 leading-relaxed">{g.summary}</p>
         </div>
       </section>
-
-      <SectionDivider from="dark" to="light" />
 
       <section className="bg-warm-100 py-12 lg:py-18">
         <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">

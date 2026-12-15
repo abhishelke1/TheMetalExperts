@@ -1,7 +1,5 @@
-import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Mail, MapPin, Phone, UserCheck } from 'lucide-react';
-import { BUSINESS } from '../config/site';
+import { MapPin, UserCheck } from 'lucide-react';
 import { PAGES_COPY } from '../data/pages';
 import { buildPath } from '../data/routes';
 import { useI18n } from '../i18n/I18nContext';
@@ -12,7 +10,6 @@ import {
   PhoneActionLink,
   WhatsAppActionLink,
 } from '../components/ActionButtons';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 
 export function RequestQuotePage() {
@@ -47,8 +44,6 @@ export function RequestQuotePage() {
         </div>
       </section>
 
-      <SectionDivider from="dark" to="light" />
-
       <section className="bg-drafting-grid py-12 lg:py-18">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8">
@@ -71,14 +66,6 @@ export function RequestQuotePage() {
                 <p className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-spark-400 mt-0.5 shrink-0" aria-hidden="true" />
                   <span>{ui.brand.locationValue}</span>
-                </p>
-                <p className="flex items-center gap-2.5 font-mono text-warm-100">
-                  <Phone className="w-4 h-4 text-spark-400 shrink-0" aria-hidden="true" />
-                  <span>{BUSINESS.phoneDisplay}</span>
-                </p>
-                <p className="flex items-center gap-2.5 font-mono text-warm-100 break-all">
-                  <Mail className="w-4 h-4 text-spark-400 shrink-0" aria-hidden="true" />
-                  <span>{BUSINESS.email}</span>
                 </p>
               </div>
               <div className="pt-3 border-t border-graphite-800 flex flex-col gap-2.5">

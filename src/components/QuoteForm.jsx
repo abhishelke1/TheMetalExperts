@@ -1,13 +1,10 @@
-import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Mail, MessageCircle, Upload } from 'lucide-react';
+import { InquiryActions, openInquiry } from './InquiryActions';
+import { useEffect, useState } from 'react';
+import { AlertCircle, CheckCircle2, MessageCircle, Upload } from 'lucide-react';
 import { FORMS } from '../config/site';
 import { SERVICES } from '../data/services';
 import { useI18n } from '../i18n/I18nContext';
-import {
-  buildEmailOrderUrl,
-  buildQuoteWhatsAppMessage,
-  formatQuoteLines,
-} from '../utils/whatsapp';
+import { buildEmailOrderUrl, buildQuoteWhatsAppMessage, formatQuoteLines } from '../utils/whatsapp';
 import { trackEvent } from '../utils/analytics';
 
 export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }) {
@@ -19,17 +16,17 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
     name: '',
     phone: '',
     customerType: f.customerTypes[0]?.value || 'homeowner',
-    service: defaultService || SERVICES[0].slug,
+    service: '',
     location: '',
     dimensions: '',
     description: '',
   });
   const [photoFile, setPhotoFile] = useState(null);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | unconfigured | error
+  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
 
   useEffect(() => {
-    if (defaultService) {
+    if (SERVICES.some((s) => s.slug === defaultService)) {
       setValues((prev) => ({ ...prev, service: defaultService }));
     }
   }, [defaultService]);
@@ -39,7 +36,7 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
     if (values.name.trim().length < 2) nextErrors.name = errText.nameRequired;
 
     const cleanDigits = values.phone.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
-    if (cleanDigits.length < 10 || cleanDigits.length > 12) {
+    if (cleanDigits.length !== 10) {
       nextErrors.phone = errText.phoneRequired;
     }
 
@@ -98,10 +95,17 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
-
-    if (!FORMS.quoteEndpoint) {
-      setStatus('unconfigured');
+    const firstError = Object.keys(validationErrors)[0];
+    if (firstError) {
+      document
+        .getElementById('quote-' + (firstError === 'customerType' ? 'customer-type' : firstError))
+        ?.focus();
+      return;
+    }
+    const channel = e.nativeEvent.submitter?.value || (FORMS.quoteEndpoint ? 'online' : 'whatsapp');
+    if (channel !== 'online') {
+      const href = channel === 'whatsapp' ? getWhatsAppHref() : getEmailHref();
+      openInquiry(channel, href, trackingSource);
       return;
     }
 
@@ -157,7 +161,10 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
       </div>
 
       {Object.keys(errors).length > 0 && (
-        <div className="border-l-4 border-[#B42318] bg-[#FEF3F2] p-3.5 text-sm text-[#B42318]" role="alert">
+        <div
+          className="border-l-4 border-[#B42318] bg-[#FEF3F2] p-3.5 text-sm text-[#B42318]"
+          role="alert"
+        >
           {ui.forms.common.validationSummary}
         </div>
       )}
@@ -182,56 +189,25 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
         </div>
       )}
 
-      {(status === 'unconfigured' || status === 'error') && (
-        <div className="border-l-4 border-spark-500 bg-warm-100 p-4 space-y-3" role="status">
-          <div className="flex items-start gap-2 font-bold text-graphite-900">
-            <AlertCircle className="w-5 h-5 text-spark-text shrink-0 mt-0.5" />
-            <span>{status === 'unconfigured' ? f.unconfiguredTitle : f.errorTitle}</span>
-          </div>
-          <p className="text-sm text-steel-600">
-            {status === 'unconfigured' ? f.unconfiguredBody : f.errorBody}
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            <a
-              href={getEmailHref()}
-              onClick={() =>
-                trackEvent('quote_form_submit', {
-                  service: values.service,
-                  source: `${trackingSource}_email_fallback`,
-                })
-              }
-              className="inline-flex items-center gap-2 bg-graphite-900 hover:bg-graphite-800 text-warm-100 font-semibold text-sm px-5 py-3 transition-colors"
-            >
-              <Mail className="w-4 h-4 text-spark-400" />
-              <span>{ui.ctas.sendViaEmail}</span>
-            </a>
-            <a
-              href={getWhatsAppHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent('quote_form_submit', {
-                  service: values.service,
-                  source: `${trackingSource}_whatsapp_fallback`,
-                })
-              }
-              className="inline-flex items-center gap-2 bg-[#1D6B44] hover:bg-[#175837] text-white font-semibold text-sm px-5 py-3 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>{ui.ctas.sendViaWhatsapp}</span>
-            </a>
-          </div>
+      {status === 'error' && (
+        <div role="alert" className="text-sm text-red-800 flex gap-2">
+          <AlertCircle size={18} />
+          {ui.forms.quote.errorBody}
         </div>
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="quote-name" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="quote-name"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.name} *
             </label>
             <input
               id="quote-name"
+              autoComplete="name"
               type="text"
               value={values.name}
               onChange={handleField('name')}
@@ -242,11 +218,15 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
           </div>
 
           <div>
-            <label htmlFor="quote-phone" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="quote-phone"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.phone} *
             </label>
             <input
               id="quote-phone"
+              autoComplete="tel"
               type="tel"
               value={values.phone}
               onChange={handleField('phone')}
@@ -259,7 +239,10 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="quote-customer-type" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="quote-customer-type"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.customerType} *
             </label>
             <select
@@ -278,7 +261,10 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
           </div>
 
           <div>
-            <label htmlFor="quote-service" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="quote-service"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.service} *
             </label>
             <select
@@ -287,6 +273,9 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
               onChange={handleField('service')}
               className="w-full border border-warm-rule bg-white px-3.5 py-2.5 text-sm text-graphite-900 focus:border-graphite-900"
             >
+              <option disabled value="">
+                — {f.fields.service} —
+              </option>
               {SERVICES.map((srv) => {
                 const s = srv[lang] || srv.en;
                 return (
@@ -302,7 +291,10 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="quote-location" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="quote-location"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.location} *
             </label>
             <input
@@ -317,7 +309,10 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
           </div>
 
           <div>
-            <label htmlFor="quote-dimensions" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="quote-dimensions"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.dimensions}
             </label>
             <input
@@ -332,7 +327,10 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
         </div>
 
         <div>
-          <label htmlFor="quote-description" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+          <label
+            htmlFor="quote-description"
+            className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+          >
             {f.fields.description} *
           </label>
           <textarea
@@ -346,60 +344,34 @@ export function QuoteForm({ defaultService = '', trackingSource = 'quote_page' }
           {errors.description && <p className="mt-1 text-xs text-[#B42318]">{errors.description}</p>}
         </div>
 
-        {/* Optional Reference Photo Upload */}
-        <div>
-          <label htmlFor="quote-photo" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
-            {f.fields.photo}{' '}
-            <span className="text-steel-500 font-normal">({ui.forms.common.optionalTag})</span>
-          </label>
-          <label
-            htmlFor="quote-photo"
-            className="flex items-center gap-3 border border-dashed border-graphite-600 bg-warm-100 hover:bg-warm-200 px-4 py-3 text-sm text-graphite-900 cursor-pointer transition-colors"
-          >
-            <Upload className="w-4 h-4 text-spark-text shrink-0" aria-hidden="true" />
-            <span className="truncate">
-              {photoFile ? photoFile.name : f.fields.photoHelp}
-            </span>
-            <input
-              id="quote-photo"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={handleFileChange}
-              className="sr-only"
-            />
-          </label>
-          {errors.photo && <p className="mt-1 text-xs text-[#B42318]">{errors.photo}</p>}
-        </div>
+        {FORMS.quoteEndpoint && (
+          <div>
+            <label
+              htmlFor="quote-photo"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
+              {f.fields.photo}{' '}
+              <span className="text-steel-500 font-normal">({ui.forms.common.optionalTag})</span>
+            </label>
+            <label
+              htmlFor="quote-photo"
+              className="flex items-center gap-3 border border-dashed border-graphite-600 bg-warm-100 hover:bg-warm-200 px-4 py-3 text-sm text-graphite-900 cursor-pointer transition-colors"
+            >
+              <Upload className="w-4 h-4 text-spark-text shrink-0" aria-hidden="true" />
+              <span className="truncate">{photoFile ? photoFile.name : f.fields.photoHelp}</span>
+              <input
+                id="quote-photo"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={handleFileChange}
+                className="sr-only"
+              />
+            </label>
+            {errors.photo && <p className="mt-1 text-xs text-[#B42318]">{errors.photo}</p>}
+          </div>
+        )}
 
-        <div className="pt-3 flex flex-wrap items-center gap-3">
-          <button
-            type="submit"
-            disabled={status === 'submitting'}
-            className="chamfer-btn bg-spark-500 hover:bg-spark-400 disabled:opacity-60 text-graphite-950 font-bold text-sm px-6 py-3.5 transition-colors cursor-pointer"
-          >
-            {status === 'submitting' ? ui.forms.common.submitting : f.submitBtn}
-          </button>
-
-          <a
-            href={getWhatsAppHref()}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent('whatsapp_click', { context: `${trackingSource}_direct_alt` })}
-            className="inline-flex items-center gap-2 border border-graphite-900 hover:bg-[#1D6B44] hover:text-white hover:border-[#1D6B44] text-graphite-900 font-semibold text-sm px-4 py-3 transition-colors"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>{f.whatsappAltBtn}</span>
-          </a>
-
-          <a
-            href={getEmailHref()}
-            onClick={() => trackEvent('email_click', { context: `${trackingSource}_direct_alt` })}
-            className="inline-flex items-center gap-2 border border-graphite-900 hover:bg-graphite-900 hover:text-warm-100 text-graphite-900 font-semibold text-sm px-4 py-3 transition-colors"
-          >
-            <Mail className="w-4 h-4 text-spark-text" />
-            <span>{f.emailAltBtn}</span>
-          </a>
-        </div>
+        <InquiryActions enabled={Boolean(FORMS.quoteEndpoint)} status={status} label={f.submitBtn} />
       </form>
     </div>
   );

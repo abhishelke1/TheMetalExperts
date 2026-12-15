@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MessageCircle, Phone, ArrowRight } from 'lucide-react';
 import { BUSINESS } from '../config/site';

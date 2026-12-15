@@ -24,8 +24,6 @@ export const BUSINESS = {
   country: 'India',
   countryCode: 'IN',
   locationDisplay: 'Nashik, Maharashtra, India',
-  // Leave street address empty until owner supplies the exact workshop address.
-  workshopAddressPlaceholder: '[WORKSHOP_ADDRESS_TO_BE_ADDED]',
   phoneDisplay: '+91 9579492852',
   phoneHref: 'tel:+919579492852',
   whatsappNumber: '919579492852',

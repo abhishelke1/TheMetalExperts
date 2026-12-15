@@ -1,4 +1,3 @@
-import React from 'react';
 import { MapPin, UserCheck } from 'lucide-react';
 import { PAGES_COPY } from '../data/pages';
 import { buildPath } from '../data/routes';
@@ -11,7 +10,6 @@ import {
   PrimaryQuoteButton,
   WhatsAppActionLink,
 } from '../components/ActionButtons';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 
 export function AboutPage() {
@@ -70,8 +68,6 @@ export function AboutPage() {
         </div>
       </section>
 
-      <SectionDivider from="dark" to="light" />
-
       <section className="bg-drafting-grid py-14 lg:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-6 space-y-5">
@@ -101,10 +97,9 @@ export function AboutPage() {
           <div className="lg:col-span-6">
             <MediaSlot
               slotId="hero-workshop"
-              alt="THE METAL EXPERTS workshop and metal fabrication in Nashik"
+              alt={ui.brand.tagline}
               theme="light"
               aspectClass="aspect-[16/11]"
-              showSizeNote
             />
           </div>
         </div>

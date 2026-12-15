@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import { InquiryActions, openInquiry } from './InquiryActions';
+import { useState } from 'react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { FORMS } from '../config/site';
 import { useI18n } from '../i18n/I18nContext';
 import { buildEmailOrderUrl, buildWhatsAppUrl } from '../utils/whatsapp';
@@ -19,14 +20,14 @@ export function PartnershipForm() {
     scope: '',
   });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | unconfigured | error
+  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
 
   const validate = () => {
     const nextErrors = {};
     if (values.name.trim().length < 2) nextErrors.name = errText.nameRequired;
     if (values.company.trim().length < 2) nextErrors.company = errText.companyRequired;
     const digits = values.phone.replace(/\D/g, '');
-    if (digits.length < 10) nextErrors.phone = errText.phoneRequired;
+    if (!/^(91)?\d{10}$/.test(digits)) nextErrors.phone = errText.phoneRequired;
     if (!values.role) nextErrors.role = errText.roleRequired;
     if (values.city.trim().length < 2) nextErrors.city = errText.locationRequired;
     if (values.scope.trim().length < 6) nextErrors.scope = errText.descriptionRequired;
@@ -61,10 +62,15 @@ export function PartnershipForm() {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
-
-    if (!FORMS.partnerEndpoint) {
-      setStatus('unconfigured');
+    const firstError = Object.keys(validationErrors)[0];
+    if (firstError) {
+      document.getElementById('partner-' + firstError)?.focus();
+      return;
+    }
+    const channel = e.nativeEvent.submitter?.value || (FORMS.partnerEndpoint ? 'online' : 'whatsapp');
+    if (channel !== 'online') {
+      const href = channel === 'whatsapp' ? buildPartnerWaUrl() : buildPartnerEmailUrl();
+      openInquiry(channel, href, 'partner_form');
       return;
     }
 
@@ -117,46 +123,25 @@ export function PartnershipForm() {
         </div>
       )}
 
-      {(status === 'unconfigured' || status === 'error') && (
-        <div className="border-l-4 border-spark-500 bg-warm-100 p-4 space-y-3" role="status">
-          <div className="flex items-start gap-2 font-bold text-graphite-900">
-            <AlertCircle className="w-5 h-5 text-spark-text shrink-0 mt-0.5" />
-            <span>{status === 'unconfigured' ? f.unconfiguredTitle : ui.forms.quote.errorTitle}</span>
-          </div>
-          <p className="text-sm text-steel-600">
-            {status === 'unconfigured' ? f.unconfiguredBody : ui.forms.quote.errorBody}
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            <a
-              href={buildPartnerEmailUrl()}
-              onClick={() => trackEvent('dealer_inquiry_submit', { via: 'email_fallback' })}
-              className="inline-flex items-center gap-2 bg-graphite-900 hover:bg-graphite-800 text-warm-100 font-semibold text-sm px-5 py-3 transition-colors"
-            >
-              <Mail className="w-4 h-4 text-spark-400" />
-              <span>{ui.ctas.sendViaEmail}</span>
-            </a>
-            <a
-              href={buildPartnerWaUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('dealer_inquiry_submit', { via: 'whatsapp_fallback' })}
-              className="inline-flex items-center gap-2 bg-[#1D6B44] hover:bg-[#175837] text-white font-semibold text-sm px-5 py-3 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>{ui.ctas.sendViaWhatsapp}</span>
-            </a>
-          </div>
+      {status === 'error' && (
+        <div role="alert" className="text-sm text-red-800 flex gap-2">
+          <AlertCircle size={18} />
+          {ui.forms.quote.errorBody}
         </div>
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="partner-name" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="partner-name"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.name} *
             </label>
             <input
               id="partner-name"
+              autoComplete="name"
               type="text"
               value={values.name}
               onChange={handleChange('name')}
@@ -167,7 +152,10 @@ export function PartnershipForm() {
           </div>
 
           <div>
-            <label htmlFor="partner-company" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="partner-company"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.company} *
             </label>
             <input
@@ -184,11 +172,15 @@ export function PartnershipForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="partner-phone" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="partner-phone"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.phone} *
             </label>
             <input
               id="partner-phone"
+              autoComplete="tel"
               type="tel"
               value={values.phone}
               onChange={handleChange('phone')}
@@ -199,7 +191,10 @@ export function PartnershipForm() {
           </div>
 
           <div>
-            <label htmlFor="partner-role" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+            <label
+              htmlFor="partner-role"
+              className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+            >
               {f.fields.role} *
             </label>
             <select
@@ -219,7 +214,10 @@ export function PartnershipForm() {
         </div>
 
         <div>
-          <label htmlFor="partner-city" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+          <label
+            htmlFor="partner-city"
+            className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+          >
             {f.fields.city} *
           </label>
           <input
@@ -234,7 +232,10 @@ export function PartnershipForm() {
         </div>
 
         <div>
-          <label htmlFor="partner-scope" className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5">
+          <label
+            htmlFor="partner-scope"
+            className="block text-xs font-mono uppercase font-semibold text-graphite-900 mb-1.5"
+          >
             {f.fields.scope} *
           </label>
           <textarea
@@ -248,26 +249,7 @@ export function PartnershipForm() {
           {errors.scope && <p className="mt-1 text-xs text-[#B42318]">{errors.scope}</p>}
         </div>
 
-        <div className="pt-2 flex flex-wrap items-center gap-3">
-          <button
-            type="submit"
-            disabled={status === 'submitting'}
-            className="chamfer-btn bg-spark-500 hover:bg-spark-400 disabled:opacity-60 text-graphite-950 font-bold text-sm px-6 py-3.5 transition-colors cursor-pointer"
-          >
-            {status === 'submitting' ? ui.forms.common.submitting : f.submitBtn}
-          </button>
-
-          <a
-            href={buildWhatsAppUrl(ui.whatsapp.dealerMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent('whatsapp_click', { context: 'dealer_form_direct' })}
-            className="inline-flex items-center gap-2 border border-graphite-900 hover:bg-[#1D6B44] hover:text-white hover:border-[#1D6B44] text-graphite-900 font-semibold text-sm px-5 py-3 transition-colors"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>{ui.ctas.whatsappUs}</span>
-          </a>
-        </div>
+        <InquiryActions enabled={Boolean(FORMS.partnerEndpoint)} status={status} label={f.submitBtn} />
       </form>
     </div>
   );

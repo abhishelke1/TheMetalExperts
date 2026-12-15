@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, MapPin, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Share2 } from 'lucide-react';
 import { getProjectBySlug, PROJECT_ITEMS } from '../data/projects';
 import { getServiceBySlug } from '../data/services';
 import { buildPath } from '../data/routes';
@@ -13,7 +13,6 @@ import {
   PrimaryQuoteButton,
   WhatsAppActionLink,
 } from '../components/ActionButtons';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -40,24 +39,18 @@ export function ProjectDetailPage() {
   const labels = {
     en: {
       scopeTitle: 'Fabrication Scope & Work Details',
-      serviceLinkLabel: 'View Matching Service Specification',
       moreProjects: 'More Project Categories',
       categoryLabel: 'Service Category',
-      locationLabel: 'Location',
     },
     mr: {
       scopeTitle: 'कामाची व्याप्ती आणि तपशील',
-      serviceLinkLabel: 'या सेवेची सविस्तर माहिती पहा',
       moreProjects: 'इतर प्रकल्प श्रेणी',
       categoryLabel: 'सेवा प्रकार',
-      locationLabel: 'ठिकाण',
     },
     hi: {
       scopeTitle: 'कार्य क्षेत्र एवं विवरण',
-      serviceLinkLabel: 'संबंधित सेवा विवरण देखें',
       moreProjects: 'अन्य प्रोजेक्ट श्रेणियाँ',
       categoryLabel: 'सेवा श्रेणी',
-      locationLabel: 'स्थान',
     },
   }[lang];
 
@@ -80,21 +73,18 @@ export function ProjectDetailPage() {
       />
 
       <section className="bg-steel-grid text-warm-100 py-12 lg:py-16 border-b border-graphite-700">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={breadcrumbs} theme="dark" />
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
             <div className="space-y-3 max-w-3xl">
               <span className="font-mono text-xs uppercase tracking-widest text-spark-400 font-semibold block">
-                {project.slotCode} · {p.categoryLabel}
+                {p.categoryLabel}
               </span>
               <h1 className="display-heading font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight">
                 {p.title}
               </h1>
-              <p className="inline-flex items-center gap-2 text-sm text-steel-300">
-                <MapPin className="w-4 h-4 text-spark-500 shrink-0" aria-hidden="true" />
-                <span>{p.location}</span>
-              </p>
+              <p className="text-steel-300 text-sm">{ui.media.example}</p>
             </div>
 
             <button
@@ -118,16 +108,13 @@ export function ProjectDetailPage() {
 
           <MediaSlot
             slotId={project.mediaId}
-            alt={`${p.title} — ${p.location}`}
+            alt={p.title}
             theme="dark"
             aspectClass="aspect-[16/9]"
             priority
-            showSizeNote
           />
         </div>
       </section>
-
-      <SectionDivider from="dark" to="light" />
 
       <section className="bg-drafting-grid py-14 lg:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -172,12 +159,6 @@ export function ProjectDetailPage() {
                   </dt>
                   <dd className="text-base font-semibold mt-0.5">{p.categoryLabel}</dd>
                 </div>
-                <div className="pt-3 border-t border-graphite-800">
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-spark-400">
-                    {labels.locationLabel}
-                  </dt>
-                  <dd className="text-sm text-steel-300 mt-0.5">{p.location}</dd>
-                </div>
               </dl>
 
               {service && serviceCopy && (
@@ -186,7 +167,7 @@ export function ProjectDetailPage() {
                   onClick={() => trackEvent('project_inquiry_click', { context: 'service_link' })}
                   className="mt-4 flex items-center justify-between gap-2 p-3.5 border border-graphite-700 hover:border-spark-500 text-sm font-semibold text-warm-100 transition-colors"
                 >
-                  <span>{labels.serviceLinkLabel}: {serviceCopy.shortTitle}</span>
+                  <span>{serviceCopy.shortTitle}</span>
                   <ArrowRight className="w-4 h-4 text-spark-400 shrink-0" />
                 </Link>
               )}

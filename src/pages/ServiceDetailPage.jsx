@@ -1,19 +1,14 @@
-import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, Check } from 'lucide-react';
 import { getServiceBySlug, SERVICES } from '../data/services';
+import { getCampaignBySlug } from '../data/campaigns';
 import { PROJECT_ITEMS } from '../data/projects';
 import { FABRICATION_GUIDES } from '../data/guides';
 import { buildPath } from '../data/routes';
 import { useI18n } from '../i18n/I18nContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { MediaSlot } from '../components/MediaSlot';
-import {
-  PhoneActionLink,
-  PrimaryQuoteButton,
-  WhatsAppActionLink,
-} from '../components/ActionButtons';
-import { SectionDivider } from '../components/SectionDivider';
+import { PrimaryQuoteButton, WhatsAppActionLink } from '../components/ActionButtons';
 import { SeoHead } from '../components/SeoHead';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -27,6 +22,7 @@ export function ServiceDetailPage() {
   }
 
   const s = service[lang] || service.en;
+  const campaign = getCampaignBySlug(service.campaignSlug);
   const relatedProject = PROJECT_ITEMS.find((p) => p.serviceSlug === service.slug);
   const relatedGuide = FABRICATION_GUIDES.find((g) => g.serviceSlug === service.slug);
 
@@ -40,10 +36,9 @@ export function ServiceDetailPage() {
     en: {
       requirements: 'Typical Customer Requirements',
       specs: 'Fabrication & Material Specifications',
-      relatedWork: 'Related Showcase & Guides',
+      relatedWork: 'Design ideas & guides',
       otherServices: 'Other Fabrication Services',
       readGuide: 'Read Buyer Guide',
-      viewShowcase: 'Open Project Showcase Slot',
     },
     mr: {
       requirements: 'ग्राहकांच्या नेहमीच्या गरजा',
@@ -51,7 +46,6 @@ export function ServiceDetailPage() {
       relatedWork: 'संबंधित प्रकल्प व माहिती',
       otherServices: 'इतर फॅब्रिकेशन सेवा',
       readGuide: 'मार्गदर्शक वाचा',
-      viewShowcase: 'प्रकल्प सादरीकरण पहा',
     },
     hi: {
       requirements: 'ग्राहकों की प्रमुख आवश्यकताएं',
@@ -59,7 +53,6 @@ export function ServiceDetailPage() {
       relatedWork: 'संबंधित प्रोजेक्ट व गाइड',
       otherServices: 'अन्य फैब्रिकेशन सेवाएं',
       readGuide: 'उपयोगी गाइड पढ़ें',
-      viewShowcase: 'प्रोजेक्ट स्लॉट देखें',
     },
   }[lang];
 
@@ -80,14 +73,12 @@ export function ServiceDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <span className="font-mono text-xs uppercase tracking-widest text-spark-400 font-semibold block">
-                {service.index} · {s.category}
+                {s.category}
               </span>
               <h1 className="display-heading font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight">
-                {s.title}
+                {lang === 'en' ? s.title + ' in Nashik' : s.title}
               </h1>
-              <p className="text-base sm:text-lg text-steel-300 leading-relaxed">
-                {s.description}
-              </p>
+              <p className="text-base sm:text-lg text-steel-300 leading-relaxed">{s.description}</p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <PrimaryQuoteButton to={`${buildPath(lang, 'request-quote')}?service=${service.slug}`}>
@@ -99,25 +90,21 @@ export function ServiceDetailPage() {
                   trackingContext={`service_detail_${service.slug}`}
                   variant="solid"
                 />
-                <PhoneActionLink trackingContext={`service_detail_${service.slug}`} theme="dark" />
               </div>
             </div>
 
             <div className="lg:col-span-6">
               <MediaSlot
                 slotId={service.mediaId}
-                alt={`${s.title} — ${ui.brand.name}`}
+                alt={s.title}
                 theme="dark"
                 aspectClass="aspect-[4/3]"
                 priority
-                showSizeNote
               />
             </div>
           </div>
         </div>
       </section>
-
-      <SectionDivider from="dark" to="light" />
 
       {/* Requirements & Specifications */}
       <section className="bg-drafting-grid py-14 lg:py-20">
@@ -151,9 +138,7 @@ export function ServiceDetailPage() {
                   <dt className="font-mono text-xs uppercase tracking-wider text-spark-400 font-semibold">
                     {spec.label}
                   </dt>
-                  <dd className="sm:col-span-2 text-sm sm:text-base text-steel-300">
-                    {spec.value}
-                  </dd>
+                  <dd className="sm:col-span-2 text-sm sm:text-base text-steel-300">{spec.value}</dd>
                 </div>
               ))}
             </dl>
@@ -172,14 +157,20 @@ export function ServiceDetailPage() {
                 className="flex items-center justify-between gap-3 p-4 border border-warm-rule hover:border-graphite-900 bg-warm-100 transition-colors"
               >
                 <div>
-                  <span className="font-mono text-[11px] text-spark-text block">
-                    {relatedProject.slotCode}
-                  </span>
                   <span className="font-semibold text-sm text-graphite-900">
                     {(relatedProject[lang] || relatedProject.en).title}
                   </span>
                 </div>
                 <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            )}
+            {campaign && (
+              <Link
+                className="flex items-center justify-between gap-3 p-4 bg-warm-100 text-sm font-bold hover:text-spark-text"
+                to={buildPath(lang, 'nashik/' + campaign.slug)}
+              >
+                {campaign[lang].keywordLabel}
+                <ArrowRight size={16} />
               </Link>
             )}
             {relatedGuide && (

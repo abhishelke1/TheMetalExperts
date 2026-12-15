@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ANALYTICS } from '../config/site';
 import { getStoredConsent, initializeTrackingScripts, saveConsent } from '../utils/analytics';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
-import { FloatingWhatsApp } from './FloatingWhatsApp';
 import { ConsentBanner } from './ConsentBanner';
 
 export function Layout({ children, minimal = false }) {
@@ -13,7 +12,7 @@ export function Layout({ children, minimal = false }) {
 
   // Scroll to top cleanly on route transitions
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
 
   // Check stored consent on first mount; only prompt automatically when third-party tags are configured
@@ -40,13 +39,12 @@ export function Layout({ children, minimal = false }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-warm-100 text-graphite-900">
+    <div className="min-h-screen flex flex-col bg-white text-graphite-900">
       <Navbar minimal={minimal} />
       <main id="main-content" className="flex-1">
         {children}
       </main>
       <Footer minimal={minimal} onOpenConsent={() => setConsentOpen(true)} />
-      <FloatingWhatsApp />
       <ConsentBanner
         isOpen={consentOpen}
         onAcceptAll={handleAcceptAll}

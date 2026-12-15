@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { LANGUAGE_LABELS, SITE } from '../config/site';
+import { SITE } from '../config/site';
 import { useI18n } from '../i18n/I18nContext';
 import {
   buildBreadcrumbSchema,
@@ -10,108 +10,52 @@ import {
 } from '../utils/seo';
 import { trackPageView } from '../utils/analytics';
 
-function upsertMeta(selector, attrs, content) {
-  let el = document.head.querySelector(selector);
-  if (!el) {
-    el = document.createElement('meta');
-    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-    document.head.appendChild(el);
-  }
-  el.setAttribute('content', content);
-}
-
-function upsertLink(rel, extraAttrs, href) {
-  const attrSelector = Object.entries(extraAttrs)
-    .map(([k, v]) => `[${k}="${v}"]`)
-    .join('');
-  let el = document.head.querySelector(`link[rel="${rel}"]${attrSelector}`);
-  if (!el) {
-    el = document.createElement('link');
-    el.setAttribute('rel', rel);
-    Object.entries(extraAttrs).forEach(([k, v]) => el.setAttribute(k, v));
-    document.head.appendChild(el);
-  }
-  el.setAttribute('href', href);
-}
-
 export function SeoHead({
   title,
   description,
   ogImage = SITE.defaultOgImage,
   breadcrumbs = [],
-  serviceSchema = null,
-  noIndex = false,
+  serviceSchema,
+  noIndex,
 }) {
   const { pathname } = useLocation();
-  const { lang } = useI18n();
+  const { lang, meta } = useI18n();
+  const { canonical, alternates, xDefault, gscVerification } = getCanonicalAndAlternates(pathname);
+  const image = new URL(ogImage, SITE.url).href;
+  const schemas = [buildLocalBusinessSchema(lang)];
+  if (breadcrumbs.length) schemas.push(buildBreadcrumbSchema(breadcrumbs));
+  if (serviceSchema) schemas.push(buildServiceSchema({ ...serviceSchema, lang, url: canonical }));
 
   useEffect(() => {
-    if (typeof document === 'undefined') return;
-
-    const { canonical, alternates, xDefault, gscVerification } = getCanonicalAndAlternates(pathname);
-    const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
-    const ogLocale = LANGUAGE_LABELS[lang]?.ogLocale || 'en_IN';
-
-    document.title = title;
-
-    upsertMeta('meta[name="description"]', { name: 'description' }, description);
-    upsertMeta(
-      'meta[name="robots"]',
-      { name: 'robots' },
-      noIndex ? 'noindex, nofollow' : 'index, follow'
-    );
-
-    if (gscVerification) {
-      upsertMeta(
-        'meta[name="google-site-verification"]',
-        { name: 'google-site-verification' },
-        gscVerification
-      );
-    }
-
-    upsertLink('canonical', {}, canonical);
-    alternates.forEach((alt) => {
-      upsertLink('alternate', { hreflang: alt.hrefLang }, alt.href);
-    });
-    upsertLink('alternate', { hreflang: 'x-default' }, xDefault);
-
-    // Open Graph & Twitter tags
-    upsertMeta('meta[property="og:title"]', { property: 'og:title' }, title);
-    upsertMeta('meta[property="og:description"]', { property: 'og:description' }, description);
-    upsertMeta('meta[property="og:url"]', { property: 'og:url' }, canonical);
-    upsertMeta('meta[property="og:locale"]', { property: 'og:locale' }, ogLocale);
-    upsertMeta('meta[property="og:image"]', { property: 'og:image' }, fullOgImage);
-    upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title' }, title);
-    upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description' }, description);
-    upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image' }, fullOgImage);
-
-    // Structured Data (LocalBusiness + Breadcrumbs + Optional Service)
-    const schemas = [buildLocalBusinessSchema(lang)];
-    if (breadcrumbs.length > 0) {
-      schemas.push(buildBreadcrumbSchema(breadcrumbs));
-    }
-    if (serviceSchema) {
-      schemas.push(
-        buildServiceSchema({
-          lang,
-          name: serviceSchema.name,
-          description: serviceSchema.description,
-          url: canonical,
-        })
-      );
-    }
-
-    let ldScript = document.head.querySelector('script[data-tme-jsonld="true"]');
-    if (!ldScript) {
-      ldScript = document.createElement('script');
-      ldScript.type = 'application/ld+json';
-      ldScript.setAttribute('data-tme-jsonld', 'true');
-      document.head.appendChild(ldScript);
-    }
-    ldScript.textContent = JSON.stringify(schemas);
-
     trackPageView(pathname, title);
-  }, [title, description, ogImage, pathname, lang, breadcrumbs, serviceSchema, noIndex]);
+  }, [pathname, title]);
 
-  return null;
+  return (
+    <>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta
+        name="robots"
+        content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+      />
+      {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+      <link rel="canonical" href={canonical} />
+      {alternates.map(({ hrefLang, href }) => (
+        <link key={hrefLang} rel="alternate" hrefLang={hrefLang} href={href} />
+      ))}
+      <link rel="alternate" hrefLang="x-default" href={xDefault} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:locale" content={meta.ogLocale} />
+      <meta property="og:image" content={image} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={image} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas).replace(/</g, '\\u003c') }}
+      />
+    </>
+  );
 }

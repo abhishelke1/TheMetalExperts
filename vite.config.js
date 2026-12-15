@@ -20,9 +20,6 @@ export default defineConfig({
           if (id.includes('node_modules/react-router')) {
             return 'vendor-router';
           }
-          if (id.includes('node_modules/framer-motion') || id.includes('node_modules/motion')) {
-            return 'motion';
-          }
         },
       },
     },

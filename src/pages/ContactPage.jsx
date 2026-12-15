@@ -1,4 +1,3 @@
-import React from 'react';
 import { Instagram, Mail, MapPin, Phone, UserCheck } from 'lucide-react';
 import { BUSINESS, SOCIAL } from '../config/site';
 import { PAGES_COPY } from '../data/pages';
@@ -7,11 +6,8 @@ import { useI18n } from '../i18n/I18nContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { QuoteForm } from '../components/QuoteForm';
 import {
-  EmailActionLink,
-  PhoneActionLink,
   WhatsAppActionLink,
 } from '../components/ActionButtons';
-import { SectionDivider } from '../components/SectionDivider';
 import { SeoHead } from '../components/SeoHead';
 
 export function ContactPage() {
@@ -45,8 +41,6 @@ export function ContactPage() {
           </p>
         </div>
       </section>
-
-      <SectionDivider from="dark" to="light" />
 
       <section className="bg-drafting-grid py-14 lg:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -107,9 +101,7 @@ export function ContactPage() {
                     <strong className="text-base text-warm-100 block">
                       {ui.brand.locationValue}
                     </strong>
-                    <span className="text-xs text-steel-400 block mt-1">
-                      {ui.footer.workshopNote}
-                    </span>
+
                   </div>
                 </div>
 
@@ -142,8 +134,6 @@ export function ContactPage() {
                   trackingContext="contact_page"
                   variant="solid"
                 />
-                <EmailActionLink trackingContext="contact_page" theme="dark" />
-                <PhoneActionLink trackingContext="contact_page" theme="dark" />
               </div>
             </div>
 

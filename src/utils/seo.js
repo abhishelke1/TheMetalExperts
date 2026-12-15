@@ -1,10 +1,9 @@
-import { ANALYTICS, BUSINESS, LANGUAGE_LABELS, SITE, SOCIAL, SUPPORTED_LANGUAGES } from '../config/site';
+import { ANALYTICS, BUSINESS, SITE, SOCIAL, SUPPORTED_LANGUAGES } from '../config/site';
 
 /**
  * Generates Schema.org LocalBusiness JSON-LD containing strictly verified business details.
  */
 export function buildLocalBusinessSchema(lang = 'en') {
-  const inLang = LANGUAGE_LABELS[lang]?.htmlLang || 'en';
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -17,7 +16,7 @@ export function buildLocalBusinessSchema(lang = 'en') {
         ? 'नाशिक, महाराष्ट्र में मेटल और एल्युमिनियम फैब्रिकेशन व्यवसाय — इंडस्ट्रियल शेड, सेफ्टी डोर, कस्टम गेट, ग्रिल विंडो, रेलिंग, स्लाइडिंग विंडो, मेटल स्टैंड और सोलर पैनल इंस्टॉलेशन।'
         : 'Metal & Aluminium Fabricator in Nashik, Maharashtra, India offering industrial sheds, safety doors, metal stands, custom gates, grill windows, railing works, sliding windows, and solar panel installation.',
     url: `${SITE.url}/${lang}`,
-    telephone: '+919579492852',
+    telephone: BUSINESS.phoneHref.slice(4),
     email: BUSINESS.email,
     sameAs: SOCIAL.instagramProfileUrl ? [SOCIAL.instagramProfileUrl] : undefined,
     image: `${SITE.url}${SITE.defaultOgImage}`,
@@ -34,9 +33,8 @@ export function buildLocalBusinessSchema(lang = 'en') {
     },
     areaServed: {
       '@type': 'City',
-      name: 'Nashik',
+      name: BUSINESS.city,
     },
-    inLanguage: inLang,
   };
 
   return schema;
@@ -55,7 +53,7 @@ export function buildBreadcrumbSchema(items) {
   };
 }
 
-export function buildServiceSchema({ lang, name, description, url }) {
+export function buildServiceSchema({ name, description, url }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -66,14 +64,13 @@ export function buildServiceSchema({ lang, name, description, url }) {
       '@type': 'LocalBusiness',
       '@id': `${SITE.url}/#business`,
       name: BUSINESS.name,
-      telephone: '+919579492852',
+      telephone: BUSINESS.phoneHref.slice(4),
     },
     areaServed: {
       '@type': 'City',
-      name: 'Nashik',
+      name: BUSINESS.city,
     },
     url: url.startsWith('http') ? url : `${SITE.url}${url}`,
-    inLanguage: LANGUAGE_LABELS[lang]?.htmlLang || 'en',
   };
 }
 

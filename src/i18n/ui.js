@@ -27,9 +27,9 @@ export const UI_TRANSLATIONS = {
       languageLabel: 'Language',
     },
     ctas: {
-      requestQuote: 'Request a Quote',
+      requestQuote: 'Get a Quote',
       exploreWork: 'Explore Our Work',
-      whatsappUs: 'WhatsApp Inquiry',
+      whatsappUs: 'WhatsApp Us',
       callNow: 'Call +91 9579492852',
       viewDetails: 'View Details',
       viewAllServices: 'View All 8 Services',
@@ -51,12 +51,7 @@ export const UI_TRANSLATIONS = {
       dealerMessage:
         'Hello THE METAL EXPERTS, we are contacting regarding a dealer / contractor / builder fabrication partnership in Nashik.',
     },
-    media: {
-      placeholderBadge: 'Awaiting Site Photo',
-      placeholderPrefix: 'Photo Slot',
-      placeholderHelper: 'Blueprint reference shown until actual Nashik site photography is uploaded.',
-      recommendedLabel: 'Recommended size',
-    },
+    media: { example: 'Illustrative design. Ask us on WhatsApp for photos of completed work.' },
     breadcrumbs: {
       home: 'Home',
       services: 'Services',
@@ -65,12 +60,11 @@ export const UI_TRANSLATIONS = {
     },
     footer: {
       summary:
-        'Custom mild steel, stainless steel, and aluminium fabrication in Nashik, Maharashtra — built to site dimensions with reliable welding and structural finish.',
+        'Custom steel and aluminium fabrication for homes, shops and factories in Nashik, Maharashtra.',
       quickLinksTitle: 'Navigation',
       servicesTitle: 'Core Fabrication',
       campaignsTitle: 'Nashik Specialties',
       contactTitle: 'Direct Contact',
-      workshopNote: 'Workshop address placeholder — inquire by phone or WhatsApp for site visits across Nashik.',
       instagramHeading: 'Instagram',
       instagramPending: 'Instagram profile handle awaiting update',
       privacyLink: 'Privacy Policy',
@@ -107,9 +101,9 @@ export const UI_TRANSLATIONS = {
         },
       },
       quote: {
-        title: 'Request a Fabrication Quote',
+        title: 'Project details',
         subtitle:
-          'Share your dimensions, location, and requirement below. Clear inputs help Mr. Gokul Borade evaluate material gauge, fabrication effort, and site visit scheduling.',
+          'Tell us what you need and where in Nashik the work will take place.',
         fields: {
           name: 'Your Name',
           namePlaceholder: 'e.g., Rajesh Patil',
@@ -118,10 +112,10 @@ export const UI_TRANSLATIONS = {
           customerType: 'Customer Type',
           service: 'Required Service',
           location: 'Project Location',
-          locationPlaceholder: 'e.g., Gangapur Road / Ambad MIDC, Nashik',
+          locationPlaceholder: 'e.g. Ambad MIDC, Nashik',
           dimensions: 'Approximate Dimensions (if known)',
-          dimensionsPlaceholder: 'e.g., 12 ft x 6 ft gate, or 40 x 60 ft shed',
-          description: 'Project Details & Finish Preference',
+          dimensionsPlaceholder: 'e.g. 12 ft × 6 ft',
+          description: 'What do you need?',
           descriptionPlaceholder:
             'Mention material preference (MS, SS, Aluminium), design notes, or urgency.',
           photo: 'Reference Photo or Sketch',
@@ -140,9 +134,6 @@ export const UI_TRANSLATIONS = {
         successTitle: 'Quote Request Received',
         successBody:
           'Thank you. Your fabrication inquiry has been submitted. For urgent site measurements, you may also message directly on WhatsApp or email boradegokul154@gmail.com.',
-        unconfiguredTitle: 'Send Your Quote Request Directly via Email or WhatsApp',
-        unconfiguredBody:
-          'Direct automated form forwarding requires Formspree endpoint setup, so your details are never discarded. Click either button below to send your complete pre-filled request directly to boradegokul154@gmail.com or WhatsApp (+91 9579492852).',
         errorTitle: 'Could Not Submit Online Form',
         errorBody:
           'There was a network issue sending the online form. Your details are intact—send them directly via email (boradegokul154@gmail.com) or WhatsApp below.',
@@ -155,7 +146,7 @@ export const UI_TRANSLATIONS = {
           location: 'Location',
           dimensions: 'Dimensions',
           description: 'Details',
-          photoNote: 'Note: I have a reference image ready to share here on WhatsApp.',
+          photoNote: 'I have a reference image to share.',
         },
       },
       partner: {
@@ -187,9 +178,6 @@ export const UI_TRANSLATIONS = {
         successTitle: 'Partnership Inquiry Submitted',
         successBody:
           'Thank you for reaching out. Mr. Gokul Borade will review your partnership inquiry and respond.',
-        unconfiguredTitle: 'Send Partnership Inquiry Directly via Email or WhatsApp',
-        unconfiguredBody:
-          'Send your filled partnership details directly to boradegokul154@gmail.com or +91 9579492852 on WhatsApp in one click without re-typing.',
         waLabels: {
           waHeader: 'Dealer / Contractor Partnership Inquiry — THE METAL EXPERTS',
           name: 'Contact Person',
@@ -291,12 +279,7 @@ export const UI_TRANSLATIONS = {
       dealerMessage:
         'नमस्कार THE METAL EXPERTS, नाशिकमधील डीलर / कॉन्ट्रॅक्टर / बिल्डर फॅब्रिकेशन कामासाठी संपर्क साधत आहोत.',
     },
-    media: {
-      placeholderBadge: 'प्रत्यक्ष फोटो बाकी आहे',
-      placeholderPrefix: 'फोटो स्लॉट',
-      placeholderHelper: 'नाशिक साईटवरील प्रत्यक्ष कामाचे फोटो अपलोड होईपर्यंत तांत्रिक आराखडा दाखवला आहे.',
-      recommendedLabel: 'शिफारस केलेले माप',
-    },
+    media: { example: 'हे नमुना डिझाइन आहे. प्रत्यक्ष कामाचे फोटो व्हॉट्सअ‍ॅपवर मागवा.' },
     breadcrumbs: {
       home: 'मुख्यपृष्ठ',
       services: 'सेवा',
@@ -310,7 +293,6 @@ export const UI_TRANSLATIONS = {
       servicesTitle: 'प्रमुख सेवा',
       campaignsTitle: 'नाशिक विशेष पृष्ठे',
       contactTitle: 'थेट संपर्क',
-      workshopNote: 'कार्यशाळेचा सविस्तर पत्ता जोडायचा आहे — नाशिकमधील साईट व्हिजिटसाठी फोन किंवा व्हाट्सअ‍ॅपवर संपर्क साधा.',
       instagramHeading: 'इंस्टाग्राम',
       instagramPending: 'इंस्टाग्राम हँडल जोडायचे बाकी आहे',
       privacyLink: 'गोपनीयता धोरण',
@@ -358,9 +340,9 @@ export const UI_TRANSLATIONS = {
           customerType: 'ग्राहक प्रकार',
           service: 'आवश्यक सेवा',
           location: 'कामाचे ठिकाण',
-          locationPlaceholder: 'उदा. गंगापूर रोड / अंबड एमआयडीसी, नाशिक',
+          locationPlaceholder: 'उदा. गंगापूर रोड, नाशिक',
           dimensions: 'अंदाजे माप (माहित असल्यास)',
-          dimensionsPlaceholder: 'उदा. १२ x ६ फूट गेट, किंवा ४० x ६० फूट शेड',
+          dimensionsPlaceholder: 'उदा. १२ × ६ फूट',
           description: 'कामाचा तपशील व डिझाइनची पसंती',
           descriptionPlaceholder:
             'मटेरियलची पसंती (MS, SS, अ‍ॅल्युमिनियम), डिझाइन किंवा कामाची घाई असल्यास लिहा.',
@@ -380,9 +362,6 @@ export const UI_TRANSLATIONS = {
         successTitle: 'कोटेशन विनंती प्राप्त झाली',
         successBody:
           'धन्यवाद. तुमची माहिती आमच्याकडे पोहोचली आहे. तातडीच्या मोजमापासाठी तुम्ही थेट व्हाट्सअ‍ॅपवर किंवा boradegokul154@gmail.com वर ईमेल पाठवू शकता.',
-        unconfiguredTitle: 'थेट ईमेल किंवा व्हाट्सअ‍ॅपवर कोटेशन विनंती पाठवा',
-        unconfiguredBody:
-          'ऑटोमेटेड फॉर्म सेवा (Formspree) जोडलेली नसल्याने तुमची भरलेली माहिती वाया जाऊ नये म्हणून खालील एका क्लिकवर ती थेट boradegokul154@gmail.com किंवा व्हाट्सअ‍ॅपवर (+91 9579492852) पाठवा.',
         errorTitle: 'फॉर्म पाठवताना अडचण आली',
         errorBody:
           'नेटवर्कमुळे फॉर्म सबमिट झाला नाही. तुम्ही भरलेला तपशील सुरक्षित आहे—कृपया खालील ईमेल (boradegokul154@gmail.com) किंवा व्हाट्सअ‍ॅप बटनाद्वारे पाठवा.',
@@ -426,9 +405,6 @@ export const UI_TRANSLATIONS = {
         submitBtn: 'भागीदारी चौकशी पाठवा',
         successTitle: 'भागीदारी चौकशी पाठवली गेली',
         successBody: 'संपर्क साधल्याबद्दल धन्यवाद. श्री. गोकुळ बोराडे लवकरच तुमच्याशी संपर्क साधतील.',
-        unconfiguredTitle: 'थेट ईमेल किंवा व्हाट्सअ‍ॅपवर भागीदारी तपशील पाठवा',
-        unconfiguredBody:
-          'तुम्ही भरलेली सर्व माहिती पुन्हा टाइप न करता एका क्लिकवर थेट boradegokul154@gmail.com किंवा +91 9579492852 व्हाट्सअ‍ॅपवर पाठवा.',
         waLabels: {
           waHeader: 'डीलर / कॉन्ट्रॅक्टर भागीदारी चौकशी — THE METAL EXPERTS',
           name: 'संपर्क व्यक्ती',
@@ -530,12 +506,7 @@ export const UI_TRANSLATIONS = {
       dealerMessage:
         'नमस्ते THE METAL EXPERTS, हम नाशिक में डीलर / कॉन्ट्रैक्टर / बिल्डर फैब्रिकेशन पार्टनरशिप के संबंध में संपर्क कर रहे हैं।',
     },
-    media: {
-      placeholderBadge: 'साइट फोटो अपलोड होना बाकी',
-      placeholderPrefix: 'फोटो स्लॉट',
-      placeholderHelper: 'नाशिक साइट के वास्तविक फोटो जोड़े जाने तक तकनीकी डिज़ाइन आरेख दिखाया गया है।',
-      recommendedLabel: 'अनुशंसित आकार',
-    },
+    media: { example: 'यह डिज़ाइन का उदाहरण है। पूरे हुए काम की तस्वीरें व्हाट्सएप पर माँगें।' },
     breadcrumbs: {
       home: 'होम',
       services: 'सेवाएं',
@@ -549,7 +520,6 @@ export const UI_TRANSLATIONS = {
       servicesTitle: 'प्रमुख सेवाएं',
       campaignsTitle: 'नाशिक विशेष पृष्ठ',
       contactTitle: 'सीधा संपर्क',
-      workshopNote: 'वर्कशॉप का पूरा पता जोड़ा जाना बाकी है — नाशिक क्षेत्र में साइट विजिट के लिए फोन या व्हाट्सएप करें।',
       instagramHeading: 'इंस्टाग्राम',
       instagramPending: 'इंस्टाग्राम हैंडल अपडेट होना बाकी है',
       privacyLink: 'गोपनीयता नीति',
@@ -597,9 +567,9 @@ export const UI_TRANSLATIONS = {
           customerType: 'ग्राहक प्रकार',
           service: 'आवश्यक सेवा',
           location: 'प्रोजेक्ट का स्थान',
-          locationPlaceholder: 'उदा. गंगापुर रोड / अंबड एमआईडीसी, नाशिक',
+          locationPlaceholder: 'उदा. गंगापुर रोड, नाशिक',
           dimensions: 'अनुमानित माप (यदि पता हो)',
-          dimensionsPlaceholder: 'उदा. 12 x 6 फीट गेट, या 40 x 60 फीट शेड',
+          dimensionsPlaceholder: 'उदा. 12 × 6 फीट',
           description: 'प्रोजेक्ट विवरण और फिनिशिंग की पसंद',
           descriptionPlaceholder:
             'मटेरियल की पसंद (MS, SS, एल्युमिनियम), डिज़ाइन या समय-सीमा की जानकारी लिखें।',
@@ -619,9 +589,6 @@ export const UI_TRANSLATIONS = {
         successTitle: 'कोटेशन अनुरोध प्राप्त हुआ',
         successBody:
           'धन्यवाद। आपकी पूछताछ प्राप्त हो गई है। त्वरित साइट माप के लिए आप सीधे व्हाट्सएप पर या boradegokul154@gmail.com पर ईमेल भेज सकते हैं।',
-        unconfiguredTitle: 'सीधे ईमेल या व्हाट्सएप द्वारा कोटेशन अनुरोध भेजें',
-        unconfiguredBody:
-          'ऑनलाइन फॉर्म सेवा (Formspree) जुड़ने तक आपकी भरी हुई जानकारी सुरक्षित रखने के लिए नीचे दिए बटन से उसे सीधे boradegokul154@gmail.com या व्हाट्सएप (+91 9579492852) पर भेजें।',
         errorTitle: 'ऑनलाइन फॉर्म भेजने में समस्या आई',
         errorBody:
           'नेटवर्क समस्या के कारण फॉर्म सबमिट नहीं हो सका। आपका विवरण सुरक्षित है—नीचे दिए ईमेल (boradegokul154@gmail.com) या व्हाट्सएप बटन का उपयोग करें।',
@@ -665,9 +632,6 @@ export const UI_TRANSLATIONS = {
         submitBtn: 'पार्टनरशिप पूछताछ भेजें',
         successTitle: 'पार्टनरशिप पूछताछ प्राप्त हुई',
         successBody: 'संपर्क करने के लिए धन्यवाद। श्री गोकुल बोराडे जल्द ही आपसे संपर्क करेंगे।',
-        unconfiguredTitle: 'सीधे ईमेल या व्हाट्सएप पर पार्टनरशिप विवरण भेजें',
-        unconfiguredBody:
-          'अपना भरा हुआ विवरण बिना दोबारा टाइप किए सीधे boradegokul154@gmail.com पर ईमेल करें या +91 9579492852 व्हाट्सएप नंबर पर भेजें।',
         waLabels: {
           waHeader: 'डीलर / कॉन्ट्रैक्टर पार्टनरशिप पूछताछ — THE METAL EXPERTS',
           name: 'संपर्क व्यक्ति',

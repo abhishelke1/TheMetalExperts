@@ -1,102 +1,16 @@
 export const PAGES_COPY = {
   en: {
     home: {
-      seoTitle: 'THE METAL EXPERTS | Metal & Aluminium Fabricator in Nashik',
+      seoTitle: 'Metal Fabrication & Welding in Nashik | The Metal Experts',
       seoDescription:
-        'Precision welding, steel fabrication, aluminium sliding windows, industrial sheds, safety doors, gates, railings, metal stands & solar mounting in Nashik. Contact +91 9579492852.',
-      hero: {
-        eyebrow: 'NASHIK, MAHARASHTRA · PROPRIETOR MR. GOKUL BORADE',
-        headline: 'PRECISION METAL & ALUMINIUM FABRICATION BUILT TO LAST.',
-        subheadline:
-          'From custom compound gates, safety doors, and sliding windows for Nashik homes to structural steel sheds and rooftop solar installations — every cut, weld, and fitment is executed to site measurements.',
-        primaryCta: 'Request a Quote',
-        secondaryCta: 'Explore Our Work',
-        specStrip: [
-          { label: 'LOCATION', value: 'Nashik, Maharashtra' },
-          { label: 'DIRECT LINE', value: '+91 9579492852' },
-          { label: 'DISCIPLINE', value: 'MS · SS · Aluminium' },
-          { label: 'PILLARS', value: 'Precision · Strength · Quality · Trust' },
-        ],
-      },
-      servicesSection: {
-        eyebrow: '01 / CORE CAPABILITIES',
-        heading: 'Eight Specialized Fabrication Services Under One Roof',
-        intro:
-          'We fabricate structural steel, mild steel, stainless steel, and aluminium installations engineered for residential properties, commercial sites, and industrial facilities across Nashik.',
-      },
-      segmentsSection: {
-        eyebrow: '02 / WHO WE WORK WITH',
-        heading: 'Built Around Your Site & Project Scale',
-        intro:
-          'Whether you are securing a family home, managing a multi-floor building site, sourcing reliable fabrication for clients, or expanding a factory shed.',
-        cards: [
-          {
-            slug: 'residential-fabrication',
-            tag: 'HOMEOWNERS & APARTMENTS',
-            title: 'Residential Fabrication',
-            desc: 'Safety doors, compound gates, window grills, staircase railings, aluminium sliding windows, and home solar structures tailored to your elevation.',
-            cta: 'Explore Residential Work',
-          },
-          {
-            slug: 'commercial-industrial-fabrication',
-            tag: 'FACTORIES & WAREHOUSES',
-            title: 'Commercial & Industrial',
-            desc: 'Clear-span industrial sheds, heavy factory gates, warehouse racks, machine stands, safety railings, and commercial solar installations.',
-            cta: 'Explore Industrial Scope',
-          },
-          {
-            slug: 'partnerships',
-            tag: 'TRADE & PROJECT PARTNERS',
-            title: 'Dealers, Builders & Contractors',
-            desc: 'Dependable fabrication execution for hardware dealers, civil contractors, builders, and architects seeking timely multi-unit delivery.',
-            cta: 'Partner With Us',
-          },
-        ],
-      },
-      projectsSection: {
-        eyebrow: '03 / PROJECT SHOWCASE',
-        heading: 'Project Documentation & Craft Showcase',
-        intro:
-          'Honest presentation first: we are preparing our verified Nashik site photography archive. Each slot below outlines our fabrication scope and connects directly to WhatsApp for real work samples and estimates.',
-      },
-      processSection: {
-        eyebrow: '04 / HOW WE FABRICATE',
-        heading: 'A Disciplined Five-Step Workshop & Site Workflow',
-        steps: [
-          {
-            num: '01',
-            title: 'Requirement & Site Visit',
-            desc: 'Share rough sizes on WhatsApp or schedule a site measurement in Nashik to review openings, loads, and clearance.',
-          },
-          {
-            num: '02',
-            title: 'Material & Gauge Selection',
-            desc: 'Clear recommendation of MS, SS, or aluminium section thickness, glass, mesh, and locking hardware based on actual usage.',
-          },
-          {
-            num: '03',
-            title: 'Precision Cutting & Welding',
-            desc: 'Square cuts, gusseted corners, clean weld penetration, and smooth weld grinding before any primer touches steel.',
-          },
-          {
-            num: '04',
-            title: 'Surface Prep & Coating',
-            desc: 'Rust-preventive primer, metal leveling where required, and exterior enamel or powder-coated finishes.',
-          },
-          {
-            num: '05',
-            title: 'Aligned Site Installation',
-            desc: 'Plumb, level, and secure anchoring on site—checking hinges, sliding rollers, drainage, and locks before handover.',
-          },
-        ],
-      },
+        'Need a metal fabricator in Nashik? Get a quote for steel gates, railings, industrial sheds, safety doors, aluminium windows or custom welding.',
       whySection: {
         eyebrow: '05 / BRAND PRINCIPLES',
         heading: 'Why Clients & Contractors Choose THE METAL EXPERTS',
         principles: [
           {
             title: 'Precision',
-            desc: 'Clean miter joints, accurate plumb lines, smooth roller tracks, and tight frame tolerances—not rough site guesswork.',
+            desc: 'Clean miter joints, accurate plumb lines, smooth roller tracks, and accurate frame dimensions.',
           },
           {
             title: 'Strength',
@@ -108,7 +22,7 @@ export const PAGES_COPY = {
           },
           {
             title: 'Trust',
-            desc: 'Direct accountability with proprietor Mr. Gokul Borade, transparent scope discussions, and zero inflated claims.',
+            desc: 'Discuss the work and what the quote includes directly with Gokul Borade.',
           },
         ],
       },
@@ -120,11 +34,6 @@ export const PAGES_COPY = {
         pendingNote:
           'Follow @the_metalexperts on Instagram for workshop updates. Official Instagram post embeds appear here when specific post URLs are added in configuration.',
       },
-      finalCta: {
-        eyebrow: 'START YOUR PROJECT',
-        heading: 'Need Reliable Metal or Aluminium Fabrication in Nashik?',
-        body: 'Discuss measurements, material options, or bulk contractor requirements directly with Mr. Gokul Borade.',
-      },
     },
 
     about: {
@@ -132,13 +41,13 @@ export const PAGES_COPY = {
       seoDescription:
         'Learn about THE METAL EXPERTS led by Mr. Gokul Borade in Nashik, Maharashtra — dedicated to precision welding, steel & aluminium fabrication, and honest workmanship.',
       eyebrow: 'ABOUT THE COMPANY',
-      heading: 'Straightforward Workmanship Built on Metal Craft',
+      heading: 'Your local fabricators in Nashik',
       intro:
-        'THE METAL EXPERTS is a Nashik-based metal and aluminium fabrication business led by proprietor Mr. Gokul Borade. Our focus is straightforward: sound structural engineering, neat weld finishing, and dependable installation across residential, commercial, and industrial sites.',
+        'Gokul Borade runs The Metal Experts in Nashik. We measure, fabricate and install metalwork for homeowners, builders and industrial clients across the city.',
       storyHeading: 'Welding · Fabrication · Excellence',
       storyParagraphs: [
-        'Good metalwork lasts decades when nobody cuts corners on steel thickness, weld cleaning, or hinge alignment. From a single apartment safety door to a clear-span factory shed, we approach every order with consistent attention to structural geometry and clean finishes.',
-        'We serve individual homeowners, builders, civil contractors, hardware dealers, and industrial units across Nashik, Maharashtra—working directly with site conditions rather than forcing one-size-fits-all stock frames.',
+        'A gate needs room to swing, a window needs space for its tracks, and a factory shed needs clearance for equipment. We start by checking the space and how you plan to use it.',
+        'Talk to us about materials, dimensions and finish before fabrication starts. We also work with contractors and hardware dealers on repeat orders.',
       ],
       pillarsHeading: 'Our Core Values',
     },
@@ -148,7 +57,7 @@ export const PAGES_COPY = {
       seoDescription:
         'Safety doors, custom gates, window grills, staircase railings, aluminium sliding windows & home solar structures in Nashik by THE METAL EXPERTS.',
       eyebrow: 'RESIDENTIAL FABRICATION',
-      heading: 'Security, Ventilation & Clean Architectural Fit for Homes',
+      heading: 'Residential metalwork in Nashik',
       intro:
         'Your home’s gates, safety doors, window grills, railings, and sliding windows are used dozens of times every day. We fabricate residential metalwork in Nashik to fit your building openings precisely without rattling frames, dragging wheels, or rough welds.',
       checklistHeading: 'Common Homeowner Requirements We Handle',
@@ -167,7 +76,7 @@ export const PAGES_COPY = {
       seoDescription:
         'Industrial sheds, heavy factory gates, storage racks, machine stands, safety railings & commercial solar structures in Nashik by THE METAL EXPERTS.',
       eyebrow: 'COMMERCIAL & INDUSTRIAL',
-      heading: 'Structural Steel & Shop-Floor Fabrication Built for Daily Load',
+      heading: 'Industrial steel fabrication in Nashik',
       intro:
         'Industrial sites in and around Nashik demand timely site execution, clean structural joinery, and reliable material strength. We support factories, warehouses, commercial complexes, and workshops with practical fabrication solutions.',
       capabilitiesHeading: 'Industrial & Commercial Scope',
@@ -186,7 +95,7 @@ export const PAGES_COPY = {
       seoDescription:
         'Partner with THE METAL EXPERTS in Nashik for consistent fabrication across hardware dealerships, residential developments, contractors & architects.',
       eyebrow: 'TRADE & PROJECT PARTNERSHIPS',
-      heading: 'Reliable Fabrication Partner for Dealers, Builders & Contractors',
+      heading: 'Fabrication for dealers, builders & contractors',
       intro:
         'Hardware dealers, construction contractors, real-estate builders, and architects rely on fabrication work that arrives on dimension and installs cleanly without delaying handover. THE METAL EXPERTS collaborates with trade partners across Nashik on both single custom builds and recurring site packages.',
       partnerTypes: [
@@ -214,7 +123,7 @@ export const PAGES_COPY = {
       seoDescription:
         'Call or WhatsApp THE METAL EXPERTS (Mr. Gokul Borade) at +91 9579492852 for metal & aluminium fabrication inquiries in Nashik, Maharashtra.',
       eyebrow: 'CONTACT & SITE INQUIRIES',
-      heading: 'Speak Directly With Our Fabrication Team',
+      heading: 'Contact The Metal Experts',
       intro:
         'Have measurements ready, want to schedule a site check in Nashik, or need guidance on steel vs. aluminium options? Reach out directly by phone, WhatsApp, or our quotation form.',
       serviceAreaHeading: 'Service Coverage',
@@ -227,19 +136,18 @@ export const PAGES_COPY = {
       seoDescription:
         'Explore all 8 metal & aluminium fabrication services in Nashik: industrial sheds, safety doors, metal stands, custom gates, grill windows, railings, sliding windows & solar installation.',
       eyebrow: 'SERVICES DIRECTORY',
-      heading: 'Complete Metal & Aluminium Fabrication Capabilities',
+      heading: 'Fabrication services in Nashik',
       intro:
-        'Select any service below to view typical requirements, material considerations, and start a pre-filled WhatsApp or quotation inquiry.',
+        'Choose a service to explore materials, design options and the details we need for a quote.',
     },
 
     projectsIndex: {
-      seoTitle: 'Project Showcase & Work Gallery | THE METAL EXPERTS Nashik',
+      seoTitle: 'Metal Fabrication Design Ideas | THE METAL EXPERTS Nashik',
       seoDescription:
         'Explore project categories by THE METAL EXPERTS in Nashik — industrial sheds, custom gates, safety doors, grills, railings, sliding windows, metal stands & solar structures.',
-      eyebrow: 'WORK GALLERY',
-      heading: 'Project Showcase by Fabrication Category',
-      intro:
-        'To remain 100% authentic, we do not publish stock photography as finished client work. Each category card below represents an active showcase slot ready for our upcoming Nashik site photography, with full scope details and direct WhatsApp sample requests.',
+      eyebrow: 'DESIGN GALLERY',
+      heading: 'Project ideas for your site',
+      intro: 'Explore these design examples, then ask us on WhatsApp for photos of completed work.',
       filterAll: 'All Categories',
     },
 
@@ -258,9 +166,9 @@ export const PAGES_COPY = {
       seoDescription:
         'Submit your gate, safety door, shed, grill, railing, sliding window, stand, or solar structure requirements for a quotation from THE METAL EXPERTS in Nashik.',
       eyebrow: 'GET AN ESTIMATE',
-      heading: 'Request a Custom Fabrication Quote',
+      heading: 'Get a fabrication quote',
       intro:
-        'Provide your location, approximate dimensions, and required service. You can submit online or transfer your filled details directly to WhatsApp in one tap.',
+        'Send us your project details and any measurements you have.',
     },
   },
 
@@ -269,92 +177,6 @@ export const PAGES_COPY = {
       seoTitle: 'THE METAL EXPERTS | नाशिकमधील मेटल आणि अ‍ॅल्युमिनियम फॅब्रिकेटर',
       seoDescription:
         'नाशिक येथे इंडस्ट्रियल शेड, सेफ्टी डोअर्स, कस्टम गेट्स, खिडक्यांचे ग्रिल, रेलिंग, अ‍ॅल्युमिनियम स्लायडिंग खिडक्या, मेटल स्टँड व सोलर पॅनेल स्ट्रक्चर. संपर्क: +91 9579492852.',
-      hero: {
-        eyebrow: 'नाशिक, महाराष्ट्र · प्रोप्रायटर श्री. गोकुळ बोराडे',
-        headline: 'अचूक माप, भक्कम वेल्डिंग आणि टिकाऊ मेटल व अ‍ॅल्युमिनियम फॅब्रिकेशन.',
-        subheadline:
-          'नाशिकमधील घरांसाठी आकर्षक कस्टम गेट, सेफ्टी डोअर्स व स्लायडिंग खिडक्यांपासून ते कारखान्यांचे इंडस्ट्रियल शेड आणि सोलर पॅनेल स्ट्रक्चरपर्यंत — प्रत्येक काम जागेच्या अचूक मापानुसार व मजबूत फिनिशिंगसह केले जाते.',
-        primaryCta: 'कोटेशन मागवा',
-        secondaryCta: 'आमची कामे पहा',
-        specStrip: [
-          { label: 'ठिकाण', value: 'नाशिक, महाराष्ट्र' },
-          { label: 'थेट संपर्क', value: '+91 9579492852' },
-          { label: 'कामकाज', value: 'MS · SS · अ‍ॅल्युमिनियम' },
-          { label: 'मूळ मूल्ये', value: 'अचूकता · मजबुती · दर्जा · विश्वास' },
-        ],
-      },
-      servicesSection: {
-        eyebrow: '०१ / आमच्या प्रमुख सेवा',
-        heading: 'एकाच छताखाली सर्व आठ प्रमुख फॅब्रिकेशन सेवा',
-        intro:
-          'नाशिकमधील घरगुती, व्यावसायिक आणि औद्योगिक ग्राहकांसाठी एम.एस., स्टेनलेस स्टील आणि अ‍ॅल्युमिनियममधील मजबूत व अचूक फॅब्रिकेशन कामे.',
-      },
-      segmentsSection: {
-        eyebrow: '०२ / आम्ही कोणासाठी काम करतो',
-        heading: 'तुमच्या गरजेनुसार आणि प्रकल्पाच्या आकारानुसार फॅब्रिकेशन',
-        intro:
-          'नवीन घराची सुरक्षा असो, बांधकाम साईटची कामे असोत किंवा कारखान्यासाठी मजबूत शेड स्ट्रक्चर असो — प्रत्येक ग्राहकासाठी योग्य नियोजन.',
-        cards: [
-          {
-            slug: 'residential-fabrication',
-            tag: 'घरमालक व अपार्टमेंट्स',
-            title: 'घरगुती फॅब्रिकेशन कामे',
-            desc: 'सेफ्टी डोअर्स, कस्टम गेट्स, खिडक्यांचे ग्रिल, जिन्याचे रेलिंग, अ‍ॅल्युमिनियम स्लायडिंग खिडक्या आणि टेरेस सोलर स्ट्रक्चर.',
-            cta: 'घरगुती सेवा पहा',
-          },
-          {
-            slug: 'commercial-industrial-fabrication',
-            tag: 'कारखाने व गोदाम',
-            title: 'व्यावसायिक आणि औद्योगिक कामे',
-            desc: 'मजबूत इंडस्ट्रियल शेड, मोठे फॅक्टरी गेट, गोदाम रॅक्स, मशिनरी स्टँड्स, सुरक्षा रेलिंग आणि कमर्शियल सोलर स्ट्रक्चर.',
-            cta: 'औद्योगिक सेवा पहा',
-          },
-          {
-            slug: 'partnerships',
-            tag: 'व्यावसायिक भागीदार',
-            title: 'डीलर्स, बिल्डर्स आणि कॉन्ट्रॅक्टर्स',
-            desc: 'हार्डवेअर डीलर्स, बिल्डर्स, सिव्हिल कॉन्ट्रॅक्टर्स आणि आर्किटेक्ट्ससाठी वेळेवर आणि एकसारख्या दर्जाची फॅब्रिकेशन कामे.',
-            cta: 'भागीदारीबद्दल पहा',
-          },
-        ],
-      },
-      projectsSection: {
-        eyebrow: '०३ / प्रकल्प दालन',
-        heading: 'प्रकल्प माहिती आणि कामाचे सादरीकरण',
-        intro:
-          'प्रामाणिकपणा आमच्यासाठी महत्त्वाचा आहे: आम्ही इतर वेबसाइट्सचे स्टॉक फोटो आमचे काम म्हणून दाखवत नाही. नाशिक साईटवरील प्रत्यक्ष कामांचे फोटो येथे जोडण्याची तयारी असून, प्रत्येक प्रकल्पाबद्दल थेट व्हाट्सअ‍ॅपवर फोटो व माहिती मागवू शकता.',
-      },
-      processSection: {
-        eyebrow: '०४ / आमची कार्यपद्धती',
-        heading: 'वर्कशॉपपासून साईट फिटिंगपर्यंत पाच टप्प्यांची अचूक प्रक्रिया',
-        steps: [
-          {
-            num: '०१',
-            title: 'गरज समजून घेणे व साईट मोजमाप',
-            desc: 'व्हाट्सअ‍ॅपवर अंदाजे माप पाठवा किंवा नाशिकमध्ये प्रत्यक्ष साईट व्हिजिट ठरवून अचूक मोजमाप घ्या.',
-          },
-          {
-            num: '०२',
-            title: 'योग्य मटेरियल व गेज निवड',
-            desc: 'कामाच्या भारानुसार एम.एस., एस.एस. किंवा अ‍ॅल्युमिनियम सेक्शनची जाडी, जाळी व लॉक यांची स्पष्ट माहिती.',
-          },
-          {
-            num: '०३',
-            title: 'अचूक कटिंग आणि मजबूत वेल्डिंग',
-            desc: 'काटकोनात कटिंग, कोपऱ्यांवर गसेट सपोर्ट, पक्के वेल्डिंग आणि प्राइमरपूर्वी साफ ग्राइंडिंग.',
-          },
-          {
-            num: '०४',
-            title: 'प्राइमर व दर्जेदार रंगकाम',
-            desc: 'गंजरोधक रेड-ऑक्साइड प्राइमर आणि हवामानानुसार टिकाऊ ऑइल पेंट किंवा पावडर कोटिंग फिनिश.',
-          },
-          {
-            num: '०५',
-            title: 'लेव्हलमध्ये सुरक्षित साईट फिटिंग',
-            desc: 'बिजागरे, स्लायडिंग रोलर्स, पाण्याचा निचरा आणि कुलूप यांची पूर्ण तपासणी करून कामाची सुपूर्दगी.',
-          },
-        ],
-      },
       whySection: {
         eyebrow: '०५ / आमची मूल्ये',
         heading: 'ग्राहक आणि कॉन्ट्रॅक्टर्स THE METAL EXPERTS का निवडतात',
@@ -384,11 +206,6 @@ export const PAGES_COPY = {
           'नाशिकमधील आमच्या दैनंदिन वेल्डिंग, गेट फिटिंग, सेफ्टी डोअर्स आणि अ‍ॅल्युमिनियम खिडक्यांच्या कामांचे अपडेट्स पहा.',
         pendingNote:
           'वर्कशॉपच्या नवीन कामांचे अपडेट्स पाहण्यासाठी इंस्टाग्रामवर @the_metalexperts ला फॉलो करा. अधिकृत पोस्ट लिंक्स जोडल्यानंतर येथे थेट पोस्ट दिसतील.',
-      },
-      finalCta: {
-        eyebrow: 'कामाची सुरुवात करा',
-        heading: 'नाशिकमध्ये विश्वासार्ह मेटल किंवा अ‍ॅल्युमिनियम फॅब्रिकेशन हवे आहे का?',
-        body: 'माप, मटेरियल पर्याय किंवा कॉन्ट्रॅक्टर कामांबद्दल थेट श्री. गोकुळ बोराडे यांच्याशी बोला.',
       },
     },
 
@@ -503,8 +320,7 @@ export const PAGES_COPY = {
         'THE METAL EXPERTS नाशिक यांचे इंडस्ट्रियल शेड, गेट, सेफ्टी डोअर, ग्रिल, रेलिंग, स्लायडिंग खिडक्या व सोलर प्रकल्प प्रकार पहा.',
       eyebrow: 'कामाची गॅलरी',
       heading: 'विभागनिहाय प्रकल्प सादरीकरण',
-      intro:
-        'आम्ही आमच्या कामाबाबत पूर्णपणे प्रामाणिक आहोत, त्यामुळे इंटरनेटवरील खोटे स्टॉक फोटो वापरत नाही. नाशिक साईटवरील प्रत्यक्ष फोटो अपलोड होईपर्यंत प्रत्येक प्रकाराचे तांत्रिक सादरीकरण येथे दिले आहे; थेट कामाचे फोटो व्हाट्सअ‍ॅपवर मागवता येतील.',
+      intro: 'ही नमुना डिझाइन्स आहेत. प्रत्यक्ष कामाचे फोटो व्हॉट्सअ‍ॅपवर मागवा.',
       filterAll: 'सर्व विभाग',
     },
 
@@ -525,7 +341,7 @@ export const PAGES_COPY = {
       eyebrow: 'अंदाजपत्रक मिळवा',
       heading: 'कस्टम फॅब्रिकेशन कोटेशनची विनंती करा',
       intro:
-        'कामाचे ठिकाण, अंदाजे माप आणि गरज भरा. तुम्ही फॉर्म सबमिट करू शकता किंवा भरलेली सर्व माहिती एका क्लिकवर व्हाट्सअ‍ॅपवर पाठवू शकता.',
+        'कामाचे ठिकाण, अंदाजे माप आणि गरज कळवा.',
     },
   },
 
@@ -534,92 +350,6 @@ export const PAGES_COPY = {
       seoTitle: 'THE METAL EXPERTS | नाशिक में मेटल एवं एल्युमिनियम फैब्रिकेटर',
       seoDescription:
         'नाशिक में इंडस्ट्रियल शेड, सेफ्टी डोअर्स, कस्टम गेट, विंडो ग्रिल, रेलिंग, एल्युमिनियम स्लाइडिंग विंडो, मेटल स्टैंड और सोलर पैनल इंस्टॉलेशन। संपर्क: +91 9579492852.',
-      hero: {
-        eyebrow: 'नाशिक, महाराष्ट्र · संचालक श्री गोकुल बोराडे',
-        headline: 'सटीक माप, मजबूत वेल्डिंग और टिकाऊ मेटल एवं एल्युमिनियम फैब्रिकेशन।',
-        subheadline:
-          'नाशिक में घरों के कस्टम मेन गेट, सेफ्टी डोर और स्लाइडिंग खिड़कियों से लेकर फैक्ट्रियों के इंडस्ट्रियल शेड और रूफटॉप सोलर इंस्टॉलेशन तक — हर काम साइट के सटीक माप के साथ किया जाता है।',
-        primaryCta: 'कोटेशन प्राप्त करें',
-        secondaryCta: 'हमारा काम देखें',
-        specStrip: [
-          { label: 'स्थान', value: 'नाशिक, महाराष्ट्र' },
-          { label: 'सीधा संपर्क', value: '+91 9579492852' },
-          { label: 'कार्यक्षेत्र', value: 'MS · SS · एल्युमिनियम' },
-          { label: 'मूल सिद्धांत', value: 'सटीकता · मजबूती · गुणवत्ता · विश्वास' },
-        ],
-      },
-      servicesSection: {
-        eyebrow: '01 / प्रमुख क्षमताएं',
-        heading: 'एक ही छत के नीचे सभी 8 विशेष फैब्रिकेशन सेवाएं',
-        intro:
-          'हम नाशिक में आवासीय, व्यावसायिक और औद्योगिक जरूरतों के लिए एम.एस., स्टेनलेस स्टील और एल्युमिनियम में मजबूत फैब्रिकेशन कार्य करते हैं।',
-      },
-      segmentsSection: {
-        eyebrow: '02 / हम किसके साथ काम करते हैं',
-        heading: 'आपके प्रोजेक्ट और साइट के अनुसार उपयुक्त समाधान',
-        intro:
-          'चाहे घर की सुरक्षा का काम हो, मल्टी-फ्लोर बिल्डिंग प्रोजेक्ट हो, डीलर सप्लाई हो या फैक्ट्री शेड का विस्तार — हर स्तर पर सुव्यवस्थित कार्य।',
-        cards: [
-          {
-            slug: 'residential-fabrication',
-            tag: 'मकान मालिक व अपार्टमेंट',
-            title: 'घरेलू फैब्रिकेशन सेवाएं',
-            desc: 'सेफ्टी डोर, कस्टम गेट, विंडो ग्रिल, सीढ़ी रेलिंग, एल्युमिनियम स्लाइडिंग खिड़कियाँ और घर की छत के लिए सोलर स्ट्रक्चर।',
-            cta: 'घरेलू सेवाएं देखें',
-          },
-          {
-            slug: 'commercial-industrial-fabrication',
-            tag: 'फैक्ट्री एवं गोदाम',
-            title: 'व्यावसायिक और औद्योगिक कार्य',
-            desc: 'क्लियर-स्पैन इंडस्ट्रियल शेड, भारी फैक्ट्री गेट, वेयरहाउस रैक, मशीन स्टैंड, सेफ्टी रेलिंग और कमर्शियल सोलर इंस्टॉलेशन।',
-            cta: 'औद्योगिक कार्य देखें',
-          },
-          {
-            slug: 'partnerships',
-            tag: 'ट्रेड और प्रोजेक्ट पार्टनर्स',
-            title: 'डीलर्स, बिल्डर्स व कॉन्ट्रैक्टर्स',
-            desc: 'हार्डवेयर डीलर्स, बिल्डर्स, सिविल ठेकेदारों और आर्किटेक्ट्स के लिए समय पर व भरोसेमंद गुणवत्ता वाला फैब्रिकेशन।',
-            cta: 'पार्टनरशिप देखें',
-          },
-        ],
-      },
-      projectsSection: {
-        eyebrow: '03 / प्रोजेक्ट शोकेस',
-        heading: 'प्रोजेक्ट दस्तावेज़ीकरण एवं कार्य श्रेणी',
-        intro:
-          'ईमानदारी हमारी पहली प्राथमिकता है: हम किसी भी स्टॉक फोटो को अपना काम बताकर नहीं दिखाते। नाशिक साइट के वास्तविक प्रोजेक्ट फोटो अपलोड होने तक यहां प्रत्येक श्रेणी का तकनीकी स्लॉट दिया गया है; वास्तविक फोटो आप व्हाट्सएप पर सीधे मंगवा सकते हैं।',
-      },
-      processSection: {
-        eyebrow: '04 / हमारी कार्यप्रणाली',
-        heading: 'वर्कशॉप से साइट फिटिंग तक पांच चरणों की सटीक प्रक्रिया',
-        steps: [
-          {
-            num: '01',
-            title: 'आवश्यकता और साइट माप',
-            desc: 'व्हाट्सएप पर अनुमानित माप भेजें या नाशिक में साइट विजिट तय कर सटीक माप करवाएं।',
-          },
-          {
-            num: '02',
-            title: 'मटेरियल व गेज का चुनाव',
-            desc: 'दैनिक उपयोग और लोड के अनुसार सही एम.एस., एस.एस. या एल्युमिनियम सेक्शन और हार्डवेयर की स्पष्ट सलाह।',
-          },
-          {
-            num: '03',
-            title: 'सटीक कटिंग व मजबूत वेल्डिंग',
-            desc: 'समकोण कटिंग, कोनों पर गसेट सपोर्ट, पक्की वेल्डिंग और प्राइमर से पहले साफ ग्राइंडिंग।',
-          },
-          {
-            num: '04',
-            title: 'सतह सुरक्षा व कोटिंग',
-            desc: 'जंग-रोधी प्राइमर, आवश्यक लेवेलिंग और मौसम के अनुकूल एक्सटीरियर पेंट या पाउडर कोटिंग।',
-          },
-          {
-            num: '05',
-            title: 'सटीक साइट इंस्टॉलेशन',
-            desc: 'हैंडओवर से पहले हिंज, स्लाइडिंग रोलर्स, पानी निकासी और लॉक की पूरी जांच के साथ पक्की फिटिंग।',
-          },
-        ],
-      },
       whySection: {
         eyebrow: '05 / ब्रांड सिद्धांत',
         heading: 'ग्राहक और कॉन्ट्रैक्टर्स THE METAL EXPERTS को क्यों चुनते हैं',
@@ -649,11 +379,6 @@ export const PAGES_COPY = {
           'नाशिक में हमारे चल रहे वेल्डिंग, गेट फिटिंग, सेफ्टी डोर और एल्युमिनियम विंडो कार्यों के अपडेट देखें।',
         pendingNote:
           'वर्कशॉप के नवीनतम कार्यों के लिए इंस्टाग्राम पर @the_metalexperts को फॉलो करें। पोस्ट लिंक जोड़ने पर आधिकारिक इंस्टाग्राम पोस्ट यहां भी दिखेंगे।',
-      },
-      finalCta: {
-        eyebrow: 'प्रोजेक्ट शुरू करें',
-        heading: 'नाशिक में भरोसेमंद मेटल या एल्युमिनियम फैब्रिकेशन की आवश्यकता है?',
-        body: 'माप, मटेरियल विकल्प या कॉन्ट्रैक्टर प्रोजेक्ट्स के लिए सीधे श्री गोकुल बोराडे से बात करें।',
       },
     },
 
@@ -768,8 +493,7 @@ export const PAGES_COPY = {
         'THE METAL EXPERTS नाशिक के इंडस्ट्रियल शेड, कस्टम गेट, सेफ्टी डोर, ग्रिल, रेलिंग, स्लाइडिंग विंडो और सोलर प्रोजेक्ट प्रकार देखें।',
       eyebrow: 'प्रोजेक्ट गैलरी',
       heading: 'श्रेणी के अनुसार प्रोजेक्ट शोकेस',
-      intro:
-        'पूर्ण प्रामाणिकता बनाए रखने के लिए हम किसी स्टॉक फोटो को अपना काम बताकर नहीं दिखाते। जब तक नाशिक साइट के वास्तविक प्रोजेक्ट फोटो अपलोड न हों, यहां प्रत्येक कार्य का विवरण दिया गया है और आप व्हाट्सएप पर सीधे वास्तविक कार्य के नमूने मांग सकते हैं।',
+      intro: 'ये डिज़ाइन के उदाहरण हैं। पूरे हुए काम की तस्वीरें व्हाट्सएप पर माँगें।',
       filterAll: 'सभी श्रेणियाँ',
     },
 
@@ -790,7 +514,7 @@ export const PAGES_COPY = {
       eyebrow: 'अनुमान प्राप्त करें',
       heading: 'कस्टम फैब्रिकेशन कोटेशन के लिए अनुरोध करें',
       intro:
-        'अपना स्थान, अनुमानित माप और आवश्यकता भरें। आप फॉर्म ऑनलाइन भेज सकते हैं या अपनी भरी हुई जानकारी को एक क्लिक में व्हाट्सएप पर भेज सकते हैं।',
+        'काम की जगह, अनुमानित नाप और ज़रूरत बताएँ।',
     },
   },
 };

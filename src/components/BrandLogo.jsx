@@ -1,4 +1,3 @@
-import React from 'react';
 import { BRAND_ASSETS } from '../data/media';
 
 /**

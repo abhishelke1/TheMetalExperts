@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "check:seo": "node scripts/check-live-seo.mjs",
     "build": "vite build && node scripts/postbuild-seo.mjs",
     "preview": "vite preview"
   },

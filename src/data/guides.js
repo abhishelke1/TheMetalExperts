@@ -1,5 +1,80 @@
 export const FABRICATION_GUIDES = [
   {
+    slug: 'ms-vs-stainless-steel-railings-nashik',
+    serviceSlug: 'railing-works',
+    readMinutes: 2,
+    en: {
+      category: 'Staircase & balcony railings',
+      title: 'MS or stainless steel railings for a Nashik home?',
+      summary:
+        'Compare finishes, upkeep and installation costs for a staircase or balcony. Use the sample enquiry to get comparable quotes from fabricators.',
+      sections: [
+        {
+          heading: 'Start with where the rain reaches',
+          body: 'An indoor staircase and an open balcony in the same house can need different finishes. On a balcony, look for places where water collects near the posts during the monsoon. Show those areas in your photos when asking for a quote.',
+        },
+        {
+          heading: 'Choose a finish you can maintain',
+          body: 'Mild steel (MS) works well if you want a painted railing that matches your gate. Ask which primer and topcoat the fabricator includes and how to touch up scratches. If you prefer a brushed or polished metal finish, ask for a stainless steel (SS) option. Have the fabricator specify the grade, explain why it suits the location and include finishing the welds in the price.',
+        },
+        {
+          heading: 'Compare the complete installed price',
+          body: 'A rate per running foot can leave out corners, fixing plates or fitting charges. Ask both suppliers to quote for the same length, height, tube thickness and design. Check whether transport, installation, removal of old rails and repairs to tiles are included. For a staircase, show each flight and landing separately.',
+        },
+        {
+          heading: 'A sample message to send with your photos',
+          body: '“I need a railing for an open balcony in Nashik. The front is about 12 feet long with a 3-foot return on one side. Please quote for painted MS and brushed SS in the same design. Can you include the finish, installation and site measurement in each price?” Replace the example lengths with your own estimates.',
+        },
+      ],
+    },
+    mr: {
+      category: 'जिना आणि बाल्कनीचे रेलिंग',
+      title: 'नाशिकमधील घरासाठी एमएस की स्टेनलेस स्टीलचे रेलिंग घ्यावे?',
+      summary: 'जिना किंवा बाल्कनीसाठी फिनिश, देखभाल आणि बसवण्याचा खर्च यांची तुलना करा. दर विचारण्यासाठी नमुना संदेशही दिला आहे.',
+      sections: [
+        {
+          heading: 'पावसाचे पाणी कुठे येते ते पाहा',
+          body: 'घरातील जिना आणि खुली बाल्कनी यांना वेगवेगळे फिनिश लागू शकतात. पावसाळ्यात बाल्कनीत खांबांजवळ पाणी साचत असेल तर त्या जागेचा फोटो दर विचारताना पाठवा.',
+        },
+        {
+          heading: 'देखभाल लक्षात घेऊन फिनिश निवडा',
+          body: 'गेटच्या रंगाशी जुळणारे रेलिंग हवे असल्यास माइल्ड स्टीलचा (एमएस) विचार करा. कोणते प्रायमर आणि रंग वापरणार व ओरखडे पडल्यास रंग कसा दुरुस्त करायचा ते विचारा. ब्रश्ड किंवा पॉलिश फिनिश हवे असल्यास स्टेनलेस स्टीलचा (एसएस) दर मागवा. त्या जागेसाठी कोणता ग्रेड योग्य आहे आणि वेल्डिंगच्या जोडांचे फिनिशिंग दरात आहे का ते तपासा.',
+        },
+        {
+          heading: 'बसवून झाल्यावरचा एकूण खर्च तपासा',
+          body: 'प्रति फूट दरात कोपरे, बेस प्लेट किंवा मजुरी धरली असेलच असे नाही. दोन्ही दरपत्रकांत लांबी, उंची, पाईपची जाडी आणि डिझाइन एकच ठेवा. वाहतूक, बसवणे, जुने रेलिंग काढणे आणि फरशीची दुरुस्ती यांचा खर्च विचारा. जिन्याच्या प्रत्येक टप्प्याचा आणि मधल्या सपाट जागेचा वेगळा फोटो पाठवा.',
+        },
+        {
+          heading: 'फोटोसोबत पाठवण्यासाठी नमुना संदेश',
+          body: '“नाशिकमध्ये खुल्या बाल्कनीसाठी रेलिंग हवे आहे. समोरची लांबी सुमारे १२ फूट असून एका बाजूला आणखी ३ फूट रेलिंग लागेल. एकाच डिझाइनमध्ये रंग दिलेल्या एमएसचा आणि ब्रश्ड एसएसचा दर कळवा. फिनिशिंग, बसवणे आणि जागेवर येऊन माप घेणे यात समाविष्ट आहे का?” संदेशात तुमची अंदाजे मापे भरा.',
+        },
+      ],
+    },
+    hi: {
+      category: 'सीढ़ी और बालकनी की रेलिंग',
+      title: 'नाशिक में घर के लिए एमएस या स्टेनलेस स्टील की रेलिंग चुनें?',
+      summary: 'सीढ़ी और बालकनी की रेलिंग के लिए फिनिश, रखरखाव और लगवाने का खर्च समझें। एक ही डिज़ाइन के दो भाव लेने के लिए नमूना संदेश देखें।',
+      sections: [
+        {
+          heading: 'देखें कि बारिश का पानी कहाँ तक आता है',
+          body: 'घर के अंदर की सीढ़ी और खुली बालकनी के लिए अलग फिनिश की ज़रूरत हो सकती है। मानसून में बालकनी के खंभों के पास पानी जमा होता है तो भाव पूछते समय उस जगह की फोटो भी भेजें।',
+        },
+        {
+          heading: 'रखरखाव के हिसाब से फिनिश चुनें',
+          body: 'गेट के रंग से मेल खाती रेलिंग के लिए माइल्ड स्टील (एमएस) चुन सकते हैं। पूछें कि कौन सा प्राइमर और पेंट लगेगा और खरोंच आने पर रंग कैसे ठीक करें। ब्रश्ड या पॉलिश फिनिश पसंद है तो स्टेनलेस स्टील (एसएस) का भाव भी लें। पूछें कि उस जगह के लिए कौन सा ग्रेड सही रहेगा और क्या वेल्डिंग के जोड़ों की फिनिशिंग कीमत में शामिल है।',
+        },
+        {
+          heading: 'लगवाने का पूरा खर्च मिलाएँ',
+          body: 'प्रति फुट भाव में कोने, बेस प्लेट या मज़दूरी अलग हो सकती है। दोनों कारीगरों से एक ही लंबाई, ऊँचाई, पाइप की मोटाई और डिज़ाइन का भाव लें। ढुलाई, फिटिंग, पुरानी रेलिंग हटाने और टाइल की मरम्मत का खर्च पूछें। सीढ़ी के हर हिस्से और बीच की समतल जगह की अलग फोटो भेजें।',
+        },
+        {
+          heading: 'फोटो के साथ भेजने के लिए नमूना संदेश',
+          body: '“नाशिक में खुली बालकनी के लिए रेलिंग चाहिए। सामने की लंबाई करीब १२ फुट है और एक तरफ ३ फुट और रेलिंग लगेगी। इसी डिज़ाइन में पेंट किए हुए एमएस और ब्रश्ड एसएस के अलग भाव बताइए। क्या फिनिशिंग, फिटिंग और मौके पर नाप लेने का खर्च शामिल है?” भेजने से पहले अपने अनुमानित माप लिखें।',
+        },
+      ],
+    },
+  },
+  {
     slug: 'choosing-custom-gate-steel-gauge-nashik',
     serviceSlug: 'custom-gates',
     readMinutes: 4,

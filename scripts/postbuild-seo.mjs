@@ -75,6 +75,8 @@ for (const route of routes) {
 for (const page of pages) {
   if (!linked.has(page)) throw new Error('Missing internal link to ' + page);
 }
+// Give crawlers and link previews real HTML at the bare domain. Keep /en canonical.
+fs.copyFileSync('dist/en/index.html', 'dist/index.html');
 fs.writeFileSync(
   'dist/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>

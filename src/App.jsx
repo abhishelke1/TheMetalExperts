@@ -75,7 +75,8 @@ function LanguageShell({ minimal = false }) {
 
 function RootRedirect() {
   const preferred = getSavedLanguage();
-  return <Navigate to={`/${preferred}`} replace />;
+  const { search, hash } = useLocation();
+  return <Navigate to={`/${preferred}${search}${hash}`} replace />;
 }
 
 export function App() {

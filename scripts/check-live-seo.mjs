@@ -1,12 +1,23 @@
 import assert from 'node:assert/strict';
 
 const origin = 'https://themetalexperts.in';
-async function read(path) {
+async function request(path) {
   const response = await fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(20000) });
   assert.equal(response.status, 200, `HTTP ${response.status} at ${path}`);
   assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);
-  return response.text();
+  return response;
 }
+
+const read = async (path) => (await request(path)).text();
+const iconPath = '/brand/icon-512.png';
+const png = await request(iconPath);
+assert.match(png.headers.get('content-type') || '', /^image\/png\b/);
+const icon = Buffer.from(await png.arrayBuffer());
+assert.equal(icon.readUInt32BE(16), 512, 'Incorrect favicon width');
+assert.equal(icon.readUInt32BE(20), 512, 'Incorrect favicon height');
+const fallback = Buffer.from(await (await request('/favicon.ico')).arrayBuffer());
+assert.deepEqual([...fallback.subarray(0, 4)], [0, 0, 1, 0], 'Invalid ICO header');
+assert.ok(fallback.readUInt16LE(4) > 0, 'No images in fallback favicon');
 
 const sitemap = await read('/sitemap.xml');
 const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => {
@@ -24,6 +35,8 @@ async function checkNext() {
     const path = queue.shift();
     try {
       const html = await read(path);
+      const icons = html.match(/<link\b[^>]*rel="icon"[^>]*>/gi) || [];
+      assert.ok(icons[0]?.includes(`href="${iconPath}"`), 'Missing primary TME favicon');
       const canonical = path === '/' ? '/en' : path;
       const title = html.match(/<title>(.+?)<\/title>/)?.[1];
       assert.ok(title, 'No HTML title');
